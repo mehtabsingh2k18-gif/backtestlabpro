@@ -382,8 +382,8 @@
                     <strong id="stat-total-bots" class="text-white text-base font-display font-bold">3</strong>
                 </div>
                 <div class="px-4 border-r border-white/5">
-                    <span class="text-[10px] text-zinc-500 uppercase block">Global Downloads</span>
-                    <strong id="stat-user-quota" class="text-indigo-400 text-base font-display font-bold">0/5</strong>
+                    <span class="text-[10px] text-zinc-500 uppercase block">Code Access</span>
+                    <strong id="stat-user-quota" class="text-amber-400 text-base font-display font-bold">Locked</strong>
                 </div>
                 <div class="pl-4">
                     <span class="text-[10px] text-zinc-500 uppercase block">Historical Feeds</span>
@@ -649,12 +649,12 @@
                     <p class="text-zinc-400 leading-relaxed">Yes. The Python strategy file exports standard Pandas DataFrames with boolean execution triggers. You can route these entry and exit conditions directly into Zerodha Kite Connect, Angel One SmartAPI, or Dhan Webhooks.</p>
                 </div>
                 <div class="p-5 rounded-2xl glass-card">
-                    <h3 class="font-bold text-white mb-1.5">How does the 5 Global Bot download limit work?</h3>
-                    <p class="text-zinc-400 leading-relaxed">Holders of the Real Market Pass can unlock up to 5 community algorithms from the Global Repository. Once unlocked, those 5 bots can be re-downloaded across all code formats indefinitely without expiration.</p>
+                    <h3 class="font-bold text-white mb-1.5">Is there any limit on how many bots I can download with Pro?</h3>
+                    <p class="text-zinc-400 leading-relaxed">No. A single $19 one-time Pro Lifetime Pass unlocks unlimited source code downloads across every Verified Lab Model, Community Arena strategy, and future bot added to the platform.</p>
                 </div>
                 <div class="p-5 rounded-2xl glass-card">
                     <h3 class="font-bold text-white mb-1.5">Are my personal bots kept private?</h3>
-                    <p class="text-zinc-400 leading-relaxed">Yes. Your created bots appear under "My Private Bots" where you enjoy unlimited free source exports in MQL5, Python, and Pine Script. They are hidden from the global repository while remaining archived safely in your private account.</p>
+                    <p class="text-zinc-400 leading-relaxed">Yes. Your created bots appear under "My Private Bots" where you enjoy unlimited source exports in MQL5, Python, and Pine Script. They remain completely hidden from the public arena while archived safely in your private vault.</p>
                 </div>
             </div>
         </section>
@@ -664,7 +664,7 @@
     <!-- Code Format Selection Modal -->
     <div id="export-format-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-[#0b0c10] border border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl relative">
-            <button onclick="closeFormatModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
+            <button onclick="closeFormatModal()" aria-label="Close modal" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             
@@ -715,63 +715,77 @@
                 </button>
             </div>
 
-            <p class="text-[10px] text-zinc-500 text-center font-mono">Code exports count as 1 strategy download regardless of language format selected.</p>
+            <p class="text-[10px] text-emerald-400/90 text-center font-mono">Pro Lifetime Pass active — unlimited source exports across all formats.</p>
         </div>
     </div>
 
-    <!-- Real Market Pass Purchase / Lock Modal -->
+    <!-- Real Market Pass Purchase / Lock Modal ($19 One-Time Lifetime) -->
     <div id="license-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-[#0b0c10] border border-amber-500/30 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
-            <button onclick="closeLicenseModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
+        <div class="bg-[#0b0c10] border border-amber-500/30 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
+            <button onclick="closeLicenseModal()" aria-label="Close modal" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             
-            <div class="text-center space-y-1">
-                <span class="text-[10px] font-mono font-bold tracking-widest text-amber-400 uppercase">License Authorization</span>
-                <h3 class="text-2xl font-bold font-display text-white">Unlock Real Market Execution</h3>
+            <div class="text-center space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-infinity"></i> One-Time Payment • Zero Subscriptions
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold font-display text-white">Own Every Bot &amp; Private Vault</h3>
+                <p class="text-xs text-zinc-400 max-w-sm mx-auto">
+                    Backtesting &amp; strategy building stay 100% free forever. Upgrade once to export real source code and keep your edges private.
+                </p>
             </div>
 
-            <div class="p-5 rounded-2xl bg-[#12131a] border border-amber-500/20 text-center space-y-2">
-                <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">Real Market License</div>
-                <div class="text-4xl font-display font-black text-white">$89 <span class="text-xs font-sans text-zinc-400 font-normal">/ Lifetime Access</span></div>
-                <p class="text-[11px] text-zinc-400 leading-relaxed pt-1">
-                    Download real executable strategy files in MQL5, Python, or TradingView Pine Script and trade live on any broker.
+            <div class="p-5 rounded-2xl bg-gradient-to-b from-[#151722] to-[#0f1018] border border-amber-500/30 text-center space-y-1.5 relative overflow-hidden">
+                <div class="text-[11px] font-mono font-bold text-amber-400 uppercase tracking-widest">Pro Lifetime Pass</div>
+                <div class="flex items-baseline justify-center gap-2">
+                    <span class="text-lg font-mono text-zinc-500 line-through">$89</span>
+                    <span class="text-5xl font-display font-black text-white">$19</span>
+                    <span class="text-xs font-mono text-emerald-400 font-semibold">/ One-Time</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 pt-1">
+                    Less than a single freelance MQL5 script ($50+) — unlock the entire library forever.
                 </p>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-left">
-                <div class="p-3.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1">
-                    <div class="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
-                        <i class="fa-solid fa-download"></i> Multi-Lang Source
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-white/5 space-y-1">
+                    <div class="flex items-center gap-1.5 text-emerald-400 text-xs font-bold">
+                        <i class="fa-solid fa-infinity"></i> Unlimited Bot Downloads
                     </div>
-                    <p class="text-[10px] text-zinc-400 leading-snug">Export clean, production-ready .mq5, .py, and .pine files.</p>
+                    <p class="text-[10px] text-zinc-400 leading-snug">Export every Verified Lab Model, Community Bot, and future release with zero limits.</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1">
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-white/5 space-y-1">
                     <div class="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
-                        <i class="fa-solid fa-lock"></i> Private Strategy Vault
+                        <i class="fa-solid fa-code"></i> MT5, Python &amp; Pine
                     </div>
-                    <p class="text-[10px] text-zinc-400 leading-snug">Keep custom bot code private with unlimited free author downloads.</p>
+                    <p class="text-[10px] text-zinc-400 leading-snug">Download clean, uncompiled <code class="text-zinc-300">.mq5</code>, <code class="text-zinc-300">.py</code>, and <code class="text-zinc-300">.pine</code> source files.</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1">
-                    <div class="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
-                        <i class="fa-solid fa-book-open"></i> Execution Blueprint
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-white/5 space-y-1">
+                    <div class="flex items-center gap-1.5 text-purple-400 text-xs font-bold">
+                        <i class="fa-solid fa-user-shield"></i> Confidential Bot Vault
                     </div>
-                    <p class="text-[10px] text-zinc-400 leading-snug">Deployment guide for MT5 broker hookups and VPS hosting.</p>
+                    <p class="text-[10px] text-zinc-400 leading-snug">Save your custom strategies privately so nobody else can view or copy your logic.</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1">
-                    <div class="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
-                        <i class="fa-solid fa-bolt"></i> 5 Global Downloads
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-white/5 space-y-1">
+                    <div class="flex items-center gap-1.5 text-indigo-400 text-xs font-bold">
+                        <i class="fa-solid fa-server"></i> Zero Broker Lock-In
                     </div>
-                    <p class="text-[10px] text-zinc-400 leading-snug">Download 5 global community strategies with full uncompiled code.</p>
+                    <p class="text-[10px] text-zinc-400 leading-snug">Run live on any MT5 broker, VPS, TradingView webhook, or Python API.</p>
                 </div>
             </div>
 
-            <div class="space-y-3 pt-2">
-                <a href="production-code.html" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-gray-950 font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95">
-                    <span>Buy Real Market Pass — $89 Lifetime</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </a>
-                <p class="text-[10px] text-zinc-500 text-center font-mono">Secure checkout with instant automated license activation</p>
+            <div class="space-y-2.5 pt-1">
+               <a href="payment.html" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 active:scale-95">
+    <i class="fa-solid fa-bolt text-xs"></i>
+    <span>Unlock Unlimited Code Access — $19 Once</span>
+    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+</a>
+                <div class="flex items-center justify-center gap-4 text-[10px] text-zinc-400 font-mono">
+                    <span><i class="fa-solid fa-bolt text-amber-400 mr-1"></i>Instant Activation</span>
+                    <span>•</span>
+                    <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>Pay Once, Own Forever</span>
+                </div>
             </div>
         </div>
     </div>
@@ -779,7 +793,7 @@
     <!-- Generic Notice Modal -->
     <div id="quota-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#0e1017] border border-white/10 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
-            <button onclick="closeQuotaModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-sm">
+            <button onclick="closeQuotaModal()" aria-label="Close modal" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-sm">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
@@ -939,6 +953,7 @@
             } else {
                 currentUid = null;
                 activePlan = null;
+                updateQuotaUI();
                 updateAuthViewUI(false);
             }
             await loadGlobalBotsCollection();
@@ -994,7 +1009,7 @@
                         planDisplay.classList.remove('hidden');
                     }
                 } else {
-                    activePlan = { tier: "free", global_bot_download_quota: 0, global_bots_downloaded: [] };
+                    activePlan = { tier: "free", global_bots_downloaded: [] };
                     if (planDisplay) {
                         planDisplay.textContent = "FREE";
                         planDisplay.className = "text-[9px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono";
@@ -1002,7 +1017,7 @@
                     }
                 }
             } catch (e) {
-                activePlan = { tier: "free", global_bot_download_quota: 0, global_bots_downloaded: [] };
+                activePlan = { tier: "free", global_bots_downloaded: [] };
             }
             updateQuotaUI();
         }
@@ -1016,9 +1031,8 @@
                 quotaStat.innerText = "Locked";
                 quotaStat.className = "text-amber-400 text-base font-display font-bold";
             } else {
-                const downloadedCount = (activePlan.global_bots_downloaded || []).length;
-                quotaStat.innerText = `${downloadedCount}/5`;
-                quotaStat.className = downloadedCount >= 5 ? "text-red-400 text-base font-display font-bold" : "text-emerald-400 text-base font-display font-bold";
+                quotaStat.innerText = "Unlimited";
+                quotaStat.className = "text-emerald-400 text-base font-display font-bold";
             }
         }
 
@@ -1474,25 +1488,15 @@
 
         window.promptExportModal = function(botId, isAuthor) {
             if (!currentUid) {
-                openModal("Account Required", "Please sign in to access and export algorithmic strategy code.");
+                openLicenseModal();
                 return;
             }
 
             const isPro = activePlan && activePlan.tier === "pro" && activePlan.status === "active";
 
-            if (!isAuthor) {
-                if (!isPro) {
-                    openLicenseModal();
-                    return;
-                }
-
-                const downloadedList = activePlan.global_bots_downloaded || [];
-                const isAlreadySaved = downloadedList.includes(botId);
-
-                if (!isAlreadySaved && downloadedList.length >= 5) {
-                    openModal("Quota Exhausted (5/5 Bots)", "You have downloaded your allocation of 5 global community bots under your Real Market Pass. You can continue re-saving your previously downloaded bots or export unlimited bots from your private workspace.");
-                    return;
-                }
+            if (!isAuthor && !isPro) {
+                openLicenseModal();
+                return;
             }
 
             const botObj = allBotsList.find(b => b.id === botId);
@@ -1552,19 +1556,16 @@
                     const curList = pData.global_bots_downloaded || [];
 
                     if (!isAuthor && !curList.includes(botId)) {
-                        const newQuota = Math.max(0, (pData.global_bot_download_quota ?? 5) - 1);
                         const updatedList = [...curList, botId];
 
                         if (freshPlan.exists()) {
                             transaction.update(planRef, {
-                                global_bot_download_quota: newQuota,
                                 global_bots_downloaded: updatedList
                             });
                         } else {
                             transaction.set(planRef, {
                                 tier: activePlan?.tier || "pro",
                                 status: "active",
-                                global_bot_download_quota: newQuota,
                                 global_bots_downloaded: updatedList
                             }, { merge: true });
                         }

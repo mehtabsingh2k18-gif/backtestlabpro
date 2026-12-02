@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Successful — BacktestLab Pro</title>
+    <title>Payment Successful — BacktestLab Pro ($19 Lifetime Pass)</title>
     <style>
         :root {
             --bg-base: #080a0f;
             --bg-panel: #0e121b;
             --border: #232936;
             --text: #d6d9e0;
-            --text-muted: #747b8c;
-            --accent: #2962ff;
-            --accent-hover: #1e53e5;
-            --up: #089981;
+            --text-muted: #8b93a7;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --up: #10b981;
             --gold: #f59e0b;
         }
 
@@ -32,18 +32,18 @@
         .success-card {
             background: var(--bg-panel);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            width: 490px;
+            border-radius: 14px;
+            width: 500px;
             max-width: 100%;
             padding: 32px 24px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.75);
         }
 
         .success-icon-wrap {
             width: 64px;
             height: 64px;
-            background: rgba(8, 153, 129, 0.15);
+            background: rgba(16, 185, 129, 0.15);
             border: 2px solid var(--up);
             border-radius: 50%;
             display: flex;
@@ -58,7 +58,7 @@
         }
 
         .title {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
             color: #fff;
             margin-bottom: 6px;
@@ -68,14 +68,14 @@
             font-size: 13px;
             color: var(--text-muted);
             line-height: 1.5;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         /* Prominent Do Not Close Banner */
         .sync-warning-banner {
             background: rgba(245, 158, 11, 0.12);
             border: 1px solid rgba(245, 158, 11, 0.45);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 12px 14px;
             margin-bottom: 18px;
             display: flex;
@@ -86,8 +86,8 @@
         }
 
         .sync-warning-banner.synced {
-            background: rgba(8, 153, 129, 0.12);
-            border-color: rgba(8, 153, 129, 0.45);
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.45);
         }
 
         .spinner {
@@ -108,7 +108,7 @@
             font-size: 12px;
             font-weight: 800;
             color: #ffb74d;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: block;
         }
 
@@ -122,39 +122,69 @@
         .status-box {
             background: #080a0f;
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 14px;
-            font-family: monospace;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 12px;
             text-align: left;
             margin-bottom: 20px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .status-line {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
         }
         .status-line span:first-child { color: var(--text-muted); }
-        .status-line span:last-child { color: #fff; font-weight: 700; }
+        .status-line span:last-child { color: #fff; font-weight: 700; text-align: right; }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
         .btn-launch {
             display: block;
             width: 100%;
-            padding: 12px;
-            background: var(--accent);
-            color: #fff;
-            font-weight: 700;
+            padding: 13px;
+            background: var(--up);
+            color: #05070a;
+            font-weight: 800;
             font-size: 13px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
-            transition: background 0.15s, opacity 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s, transform 0.15s;
         }
         .btn-launch:hover {
-            background: var(--accent-hover);
+            opacity: 0.92;
         }
         .btn-launch.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .btn-secondary {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            background: #161b26;
+            border: 1px solid var(--border);
+            color: #d6d9e0;
+            font-weight: 600;
+            font-size: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .btn-secondary:hover {
+            background: #1e2534;
+        }
+        .btn-secondary.disabled {
             opacity: 0.4;
             pointer-events: none;
         }
@@ -168,41 +198,52 @@
     </div>
 
     <h1 class="title">Payment Successful!</h1>
-    <p class="subtitle">Your <b>$89 Real Market Pass</b> transaction is confirmed. Strategy export privileges and private cloud storage are being linked to your profile.</p>
+    <p class="subtitle">Your <b>$19 Pro Lifetime Pass</b> is confirmed. Unlimited source code downloads and confidential private bot storage are being unlocked on your account.</p>
 
     <!-- Do Not Close Banner -->
     <div class="sync-warning-banner" id="syncBanner">
         <div class="spinner" id="syncSpinner"></div>
         <div>
             <span class="banner-heading" id="bannerTitle">⚠️ DO NOT CLOSE OR REFRESH THIS WINDOW</span>
-            <div class="banner-text" id="bannerDesc">Finalizing license registration with cloud database. This takes 2 to 4 seconds...</div>
+            <div class="banner-text" id="bannerDesc">Activating your lifetime entitlements in the cloud database. This takes 2 to 4 seconds...</div>
         </div>
     </div>
 
     <div class="status-box">
         <div class="status-line">
             <span>Plan:</span>
-            <span style="color: var(--up);">PRO REAL MARKET ($89)</span>
+            <span style="color: var(--up);">PRO LIFETIME PASS ($19 ONCE)</span>
+        </div>
+        <div class="status-line">
+            <span>Billing:</span>
+            <span>ONE-TIME (NO SUBSCRIPTION)</span>
         </div>
         <div class="status-line">
             <span>Account:</span>
             <span id="displayEmail">Detecting session...</span>
         </div>
         <div class="status-line">
-            <span>Personal .mq5 Files:</span>
-            <span style="color: var(--up);">UNRESTRICTED</span>
+            <span>Bot Downloads:</span>
+            <span style="color: var(--up);">UNLIMITED (GLOBAL &amp; PERSONAL)</span>
         </div>
         <div class="status-line">
-            <span>Global Bot Quota:</span>
-            <span>5 / 5 DOWNLOADS</span>
+            <span>Code Formats:</span>
+            <span>.MQ5 / .PY / .PINE</span>
+        </div>
+        <div class="status-line">
+            <span>Private Vault:</span>
+            <span style="color: var(--up);">UNLOCKED</span>
         </div>
         <div class="status-line">
             <span>Sync Status:</span>
-            <span id="syncStatus" style="color: var(--gold);">LINKING LICENSE...</span>
+            <span id="syncStatus" style="color: var(--gold);">ACTIVATING LICENSE...</span>
         </div>
     </div>
 
-    <a href="chart_auto_run.html" class="btn-launch disabled" id="launchBtn">PLEASE WAIT FOR SYNC...</a>
+    <div class="btn-group">
+        <a href="algo_store.html" class="btn-launch disabled" id="launchBtn">PLEASE WAIT FOR SYNC...</a>
+        <a href="chart_auto_run.html" class="btn-secondary disabled" id="studioBtn">Open Strategy Studio →</a>
+    </div>
 </div>
 
 <script type="module">
@@ -229,7 +270,7 @@ let isSyncComplete = false;
 window.addEventListener("beforeunload", (e) => {
     if (!isSyncComplete) {
         e.preventDefault();
-        e.returnValue = "Please do not close this window! Your account license is currently being verified and saved to the database.";
+        e.returnValue = "Please do not close this window! Your Pro Lifetime Pass is currently being verified and saved to your account.";
         return e.returnValue;
     }
 });
@@ -242,53 +283,58 @@ async function recordProPurchase(user) {
     const bannerTitle = document.getElementById("bannerTitle");
     const bannerDesc = document.getElementById("bannerDesc");
     const launchBtn = document.getElementById("launchBtn");
+    const studioBtn = document.getElementById("studioBtn");
     
     displayEmailEl.innerText = user.email || "Registered User";
 
     try {
         // 1. Record purchase record in /users/{userId}/purchases/
         await addDoc(collection(db, "users", user.uid, "purchases"), {
-            plan_id: "pro_market_pass_89",
-            plan_name: "Real Market License",
-            amount: 89.00,
+            plan_id: "pro_lifetime_19",
+            plan_name: "Pro Lifetime Pass",
+            amount: 19.00,
             currency: "USD",
+            billing_type: "one_time",
             provider: "paypal",
             status: "COMPLETED",
             purchased_at: serverTimestamp()
         });
 
-        // 2. Set active entitlements in /users/{userId}/plan/active
+        // 2. Set active lifetime entitlements in /users/{userId}/plan/active
         await setDoc(doc(db, "users", user.uid, "plan", "active"), {
             tier: "pro",
-            price: 89.00,
+            plan_id: "pro_lifetime_19",
+            price: 19.00,
+            billing_type: "one_time",
             status: "active",
+            unlimited_downloads: true,
             can_download_personal_mq5: true,
             can_save_private_bots: true,
-            global_bot_download_quota: 5,
             global_bots_downloaded: [],
             activated_at: serverTimestamp()
         }, { merge: true });
 
         // 3. Update client storage flags
         localStorage.setItem("btl_is_pro", "true");
-        localStorage.setItem("btl_global_bot_quota", "5");
+        localStorage.setItem("btl_unlimited_downloads", "true");
 
         // Mark as synced and lift exit guard
         isSyncComplete = true;
 
-        syncStatusEl.innerText = "SUCCESSFULLY LINKED";
+        syncStatusEl.innerText = "LIFETIME PRO ACTIVE";
         syncStatusEl.style.color = "var(--up)";
 
         // Update warning banner to success state
         syncBanner.classList.add("synced");
         syncSpinner.style.display = "none";
-        bannerTitle.innerText = "✓ LICENSE SECURELY LINKED";
+        bannerTitle.innerText = "✓ PRO LIFETIME PASS ACTIVATED";
         bannerTitle.style.color = "var(--up)";
-        bannerDesc.innerText = "Your account is now activated. You can safely proceed to the strategy studio.";
+        bannerDesc.innerText = "Unlimited code downloads (.mq5, .py, .pine) and private bot storage are now live on your account.";
 
-        // Enable Launch button
+        // Enable action buttons
         launchBtn.classList.remove("disabled");
-        launchBtn.innerText = "OPEN STRATEGY STUDIO NOW →";
+        launchBtn.innerText = "DOWNLOAD BOTS IN ARENA →";
+        studioBtn.classList.remove("disabled");
 
     } catch (err) {
         console.error("Firestore sync error:", err);
@@ -296,12 +342,14 @@ async function recordProPurchase(user) {
         syncStatusEl.innerText = "LOCAL ACTIVE (CLOUD RETRYING)";
         syncStatusEl.style.color = "var(--gold)";
         localStorage.setItem("btl_is_pro", "true");
+        localStorage.setItem("btl_unlimited_downloads", "true");
 
         syncSpinner.style.display = "none";
         bannerTitle.innerText = "LOCAL MODE ENGAGED";
-        bannerDesc.innerText = "Your browser has enabled Pro features locally. Studio is ready.";
+        bannerDesc.innerText = "Your browser has enabled Pro features locally. You can proceed now.";
         launchBtn.classList.remove("disabled");
-        launchBtn.innerText = "OPEN STRATEGY STUDIO NOW →";
+        launchBtn.innerText = "DOWNLOAD BOTS IN ARENA →";
+        studioBtn.classList.remove("disabled");
     }
 }
 
@@ -314,16 +362,20 @@ onAuthStateChanged(auth, (user) => {
         if (cachedUid) {
             recordProPurchase({ uid: cachedUid, email: cachedEmail || "Registered User" });
         } else {
-            document.getElementById("displayEmail").innerText = "Anonymous / Pending Login";
-            document.getElementById("syncStatus").innerText = "SAVED TO BROWSER (LOGIN TO SYNC CLOUD)";
+            document.getElementById("displayEmail").innerText = "Pending Login";
+            document.getElementById("syncStatus").innerText = "SAVED TO BROWSER (LOGIN TO SYNC)";
             localStorage.setItem("btl_is_pro", "true");
+            localStorage.setItem("btl_unlimited_downloads", "true");
 
             isSyncComplete = true;
             document.getElementById("syncSpinner").style.display = "none";
             document.getElementById("bannerTitle").innerText = "SAVED LOCALLY";
-            document.getElementById("bannerDesc").innerText = "Log in to synchronize your license across all your devices.";
-            document.getElementById("launchBtn").classList.remove("disabled");
-            document.getElementById("launchBtn").innerText = "OPEN STRATEGY STUDIO NOW →";
+            document.getElementById("bannerDesc").innerText = "Sign in to link your $19 Pro Lifetime Pass across all devices.";
+            const launchBtn = document.getElementById("launchBtn");
+            const studioBtn = document.getElementById("studioBtn");
+            launchBtn.classList.remove("disabled");
+            launchBtn.innerText = "DOWNLOAD BOTS IN ARENA →";
+            studioBtn.classList.remove("disabled");
         }
     }
 });

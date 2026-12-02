@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BacktestLab Pro — Real Market License ($89)</title>
+    <title>BacktestLab Pro — Pro Lifetime Pass ($19 One-Time)</title>
     <style>
         :root {
             --bg-base: #080a0f;
@@ -11,11 +11,12 @@
             --bg-elevated: #161b26;
             --border: #232936;
             --text: #d6d9e0;
-            --text-muted: #747b8c;
-            --accent: #2962ff;
+            --text-muted: #8b93a7;
+            --accent: #6366f1;
             --gold: #f59e0b;
             --gold-bg: rgba(245, 158, 11, 0.12);
-            --up: #089981;
+            --up: #10b981;
+            --up-bg: rgba(16, 185, 129, 0.12);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,15 +34,16 @@
         .checkout-card {
             background: var(--bg-panel);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 14px;
             width: 520px;
             max-width: 100%;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+            overflow: hidden;
         }
 
         .card-header {
-            background: #0b0e14;
-            padding: 20px 24px;
+            background: linear-gradient(180deg, #131826 0%, #0b0e14 100%);
+            padding: 24px 24px 20px;
             border-bottom: 1px solid var(--border);
             text-align: center;
         }
@@ -54,25 +56,48 @@
             font-size: 10px;
             font-weight: 800;
             padding: 4px 10px;
-            border-radius: 4px;
+            border-radius: 999px;
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 10px;
         }
 
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .price-old {
+            font-size: 18px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
         .price-title {
-            font-size: 32px;
+            font-size: 40px;
             font-weight: 800;
             color: #fff;
+            line-height: 1;
         }
-        .price-title span {
-            font-size: 14px;
+
+        .price-sub {
+            font-size: 13px;
+            color: var(--up);
+            font-weight: 700;
+        }
+
+        .header-desc {
+            font-size: 12px;
             color: var(--text-muted);
-            font-weight: 500;
+            margin-top: 8px;
+            line-height: 1.5;
         }
 
         .card-body {
-            padding: 24px;
+            padding: 22px 24px 24px;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -82,19 +107,20 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 11px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            padding: 14px 16px;
-            border-radius: 6px;
+            padding: 16px;
+            border-radius: 10px;
         }
 
         .perk-item {
-            font-size: 12px;
+            font-size: 12.5px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
-            color: #fff;
+            color: #f3f4f6;
+            line-height: 1.4;
         }
 
         .perk-item svg {
@@ -102,23 +128,35 @@
             height: 16px;
             stroke: var(--up);
             flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .free-note {
+            font-size: 11px;
+            color: var(--up);
+            background: var(--up-bg);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
         }
 
         .auth-notice {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             text-align: center;
-            padding: 8px;
+            padding: 10px;
             background: #080a0f;
-            border-radius: 4px;
+            border-radius: 8px;
             border: 1px dashed var(--border);
         }
 
-        /* Fixed container CSS */
+        /* PayPal container */
         #paypal-button-area {
             width: 100%;
-            min-height: 150px;
-            margin: 8px 0;
+            min-height: 140px;
+            margin: 4px 0;
         }
 
         #paypal-container-LTKXZHGZG5F6A {
@@ -131,13 +169,26 @@
             min-width: 100% !important;
         }
 
-        .footer-links {
-            text-align: center;
+        .guarantee-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
             font-size: 11px;
             color: var(--text-muted);
-            margin-top: 6px;
+            text-align: center;
         }
-        .footer-links a { color: var(--accent); text-decoration: none; }
+
+        .footer-links {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            padding-top: 6px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+        .footer-links a { color: #818cf8; text-decoration: none; }
         .footer-links a:hover { text-decoration: underline; }
     </style>
 </head>
@@ -145,28 +196,38 @@
 
 <div class="checkout-card">
     <div class="card-header">
-        <div class="badge-pro">Real Market License</div>
-        <div class="price-title">$89 <span>/ Lifetime Access</span></div>
-        <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Unrestricted access to personal production code + 5 global bot downloads.</p>
+        <div class="badge-pro">Pro Lifetime Pass • Zero Subscriptions</div>
+        <div class="price-row">
+            <span class="price-old">$89</span>
+            <div class="price-title">$19</div>
+            <span class="price-sub">/ One-Time</span>
+        </div>
+        <p class="header-desc">
+            Pay once and unlock unlimited source code exports across the entire platform plus confidential private bot storage forever.
+        </p>
     </div>
 
     <div class="card-body">
+        <div class="free-note">
+            Charting, AI Bot Building &amp; Historical Backtesting stay 100% Free Forever.
+        </div>
+
         <ul class="perk-list">
             <li class="perk-item">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Full access to inspect & download all your personal <b>.mq5</b> files</span>
+                <span><b>Unlimited Bot Downloads:</b> Export every global arena bot, verified lab model, and personal bot with zero caps</span>
             </li>
             <li class="perk-item">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><b>5 Global Bot Downloads</b> included directly from the Community Hub</span>
+                <span><b>All 3 Production Formats:</b> Download clean uncompiled <b>MT5 (.mq5)</b>, <b>Python (.py)</b> &amp; <b>Pine Script (.pine)</b></span>
             </li>
             <li class="perk-item">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><b>100% Private Cloud Vault</b> (Keep your code hidden from public)</span>
+                <span><b>Confidential Private Vault:</b> Save your custom bots privately so nobody else can view or copy your edge</span>
             </li>
             <li class="perk-item">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Production execution blueprint for live MT5 brokers & VPS setups</span>
+                <span><b>Lifetime Access:</b> Instant activation, all future strategy releases included, and no recurring fees</span>
             </li>
         </ul>
 
@@ -179,8 +240,15 @@
             <div id="paypal-container-LTKXZHGZG5F6A"></div>
         </div>
 
+        <div class="guarantee-bar">
+            <span>⚡ Instant Automated Activation</span>
+            <span>•</span>
+            <span>🔒 Secure PayPal Checkout</span>
+        </div>
+
         <div class="footer-links">
-            <a href="chart_auto_run.html">← Return to Chart View</a>
+            <a href="algo_store.html">← Back to Bot Arena</a>
+            <a href="session.html">Open Simulator</a>
         </div>
     </div>
 </div>
@@ -209,7 +277,7 @@ onAuthStateChanged(auth, (user) => {
         localStorage.setItem("btl_checkout_uid", user.uid);
         localStorage.setItem("btl_checkout_email", user.email);
     } else {
-        statusText.innerHTML = `⚠️ <span style="color:var(--gold);">Please sign in before paying</span> so your license activates automatically. <a href="login.html?redirect=payment.html" style="color:var(--accent); font-weight:700;">Login Here</a>`;
+        statusText.innerHTML = `⚠️ <span style="color:var(--gold);">Please sign in before paying</span> so your Pro Lifetime Pass activates automatically. <a href="login.html?redirect=payment.html" style="color:#818cf8; font-weight:700;">Login Here</a>`;
     }
 });
 </script>

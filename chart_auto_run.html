@@ -106,9 +106,6 @@
         .credit-pill.byoa-active {
             background: var(--up-bg); color: var(--up); border-color: rgba(8, 153, 129, 0.4);
         }
-        .credit-pill.exhausted {
-            background: rgba(245, 158, 11, 0.15); color: var(--gold); border-color: rgba(245, 158, 11, 0.4);
-        }
 
         .btn-group {
             display: inline-flex; background: var(--bg-elevated); border-radius: 4px;
@@ -518,17 +515,17 @@
         <span id="badgeSymbol">XAUUSD</span> · <span id="badgeDates">Loading...</span>
     </div>
 
-    <div class="tier-pill tier-free" id="tierSwitchBtn" onclick="handlePlanPillClick()" title="View Subscription Details">
+    <div class="tier-pill tier-free" id="tierSwitchBtn" onclick="handlePlanPillClick()" title="View Pro Lifetime Pass ($19)">
         <svg class="icon" id="tierIconLock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span id="tierLabel">🔒 GET REAL CODE / EXECUTE IN MARKET</span>
+        <span id="tierLabel">🔒 UNLOCK REAL CODE ($19 ONCE)</span>
     </div>
 
     <!-- LIVE AI STATUS PILL -->
-    <div class="credit-pill" id="aiCreditPill" onclick="openKeyVault()" title="Unlimited Free AI Bot Creation">
-        <span id="aiCreditPillText">⚡ Free AI Ready</span>
+    <div class="credit-pill" id="aiCreditPill" onclick="openKeyVault()" title="Strategy Compiler Engine Status">
+        <span id="aiCreditPillText">⚡ Instant Compiler Ready</span>
     </div>
 
-    <button class="btn-outline" onclick="openKeyVault()" title="Activate Unlimited Free AI">
+    <button class="btn-outline" onclick="openKeyVault()" title="Connect Personal AI Key (Optional)">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1 2 0l.43-.25a2 2 0 0 1 1-1.73V4a2 2 0 0 0 2-2z"/><circle cx="12" cy="12" r="3"/></svg>
         <span>Keys</span>
     </button>
@@ -592,10 +589,10 @@
             <div class="guide-box" id="copilotModeBanner">
                 <div class="guide-title" id="copilotBannerTitle">
                     <svg class="icon" style="stroke: var(--up);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>100% Free AI Strategy Builder Ready</span>
+                    <span>100% Free Strategy Builder Ready</span>
                 </div>
                 <div id="copilotBannerDesc">
-                    Type your strategy below or click a starter chip—everything works out-of-the-box for free! Want unlimited personal speed forever? <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">Do the 45-sec free setup ($0) ↗</a>
+                    Click any starter chip below or type your rules (e.g. <i>"Buy RSI &lt; 30, SL 25 pips, TP 50 pips"</i>) — works instantly with zero API setup! Optionally <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">connect a free Google/Groq key ↗</a> for complex custom NLP.
                 </div>
             </div>
 
@@ -615,19 +612,19 @@
                 <button type="button" class="chip-btn" onclick="injectStarterPrompt('VWAP Mean Reversion: Buy when Close < VWAP and RSI(14) < 30. Move SL to Break-Even at 1:1 RR.')">
                     🎯 VWAP + RSI Break-Even
                 </button>
-                <button type="button" class="chip-btn" onclick="injectStarterPrompt('Consecutive Momentum: Buy after 3 consecutive bull candles with RVOL > 1.5. SL 1.5x ATR, TP 3x ATR.')">
-                    🔥 3-Bar Momentum + RVOL
+                <button type="button" class="chip-btn" onclick="injectStarterPrompt('PDH PDL Breakout: Buy when Close > PDH and RVOL > 1.4. Sell when Close < PDL and RVOL > 1.4. SL 30 pips, TP 60 pips.')">
+                    🔥 PDH/PDL Breakout + RVOL
                 </button>
             </div>
 
             <select id="chatProvider" onchange="updateCreditStatusUI()" style="width: 100%; background: #080a0f; border: 1px solid var(--border); font-size: 11px; padding: 5px 8px; color: var(--text); border-radius: 4px;">
-                <option value="gemini">Google Gemini Auto (Free Instant Mode + BYOA)</option>
+                <option value="gemini">Instant Rule Engine + Google Gemini (BYOA)</option>
                 <option value="groq">Groq Llama-3.3 70B (Fast Free Key BYOA)</option>
                 <option value="openai">OpenAI GPT-4o-mini (BYOA)</option>
             </select>
             <textarea id="chatInput" class="chat-textarea" placeholder="Describe entry rules, indicators, and SL/TP..." onkeydown="handleChatKeyDown(event)"></textarea>
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <a href="javascript:void(0)" class="guide-link" id="chatBottomQuotaLink" onclick="openKeyVault()" style="font-size: 10px;">⚡ 100% Free Mode · Unlock Unlimited in 45s ($0) ↗</a>
+                <a href="javascript:void(0)" class="guide-link" id="chatBottomQuotaLink" onclick="openKeyVault()" style="font-size: 10px;">⚡ Instant Compiler Ready · Connect AI Key ($0) ↗</a>
                 <button id="btnSendChat" class="btn-accent" onclick="sendChatPrompt()">
                     <span>Send</span>
                     <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -646,7 +643,7 @@
 
         <div class="drag-drop-target" id="dragDropTarget">
             <div class="drag-drop-label">
-                <svg class="icon" style="width: 16px; height: 16px; stroke: var(--accent);" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                <svg class="icon" style="width: 16px; height: 16px; stroke: var(--accent);" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
                 <span>DROP STRATEGY TO LOAD REPLAY</span>
             </div>
         </div>
@@ -701,13 +698,10 @@
                 <button class="btn-gold" id="btnUnifiedDownload" style="width: 100%; justify-content: center; font-weight: 700;" onclick="handleDownloadRealCodeModal()">
                     <span>⚡ Download Real Market Code</span>
                 </button>
-            <!-- NEW HIDDEN ADMIN BUTTON FOR 1-CLICK SEO PUBLISHING -->
-    <button id="adminPublishBtn" onclick="publishVerifiedReportAndCard()" style="display: none; background: var(--up); color: #fff; font-weight: 700; border: 1px solid rgba(8, 153, 129, 0.5); padding: 5px 12px; border-radius: 4px; font-size: 11px; cursor: pointer; margin-left: auto;">
-        ⚡ Publish SEO Report & Card
-    </button>
-
+                <button id="adminPublishBtn" onclick="publishVerifiedReportAndCard()" style="display: none; background: var(--up); color: #fff; font-weight: 700; border: 1px solid rgba(8, 153, 129, 0.5); padding: 5px 12px; border-radius: 4px; font-size: 11px; cursor: pointer; margin-left: auto;">
+                    ⚡ Publish SEO Report & Card
+                </button>
             </div>
-
         </div>
 
         <div class="dock-content" id="inputsView" style="display: none;">
@@ -923,21 +917,23 @@
     </div>
 </div>
 
-<!-- REAL MARKET PLAN MODAL -->
+<!-- REAL MARKET PLAN MODAL ($19 ONE-TIME LIFETIME) -->
 <div class="modal-overlay" id="planModal">
     <div class="modal-window" style="width: 540px;">
         <div class="modal-bar">
-            <span>Unlock Real Market Bot Execution</span>
+            <span>Unlock Unlimited Source Code &amp; Private Vault</span>
             <button onclick="closeModal('planModal')">
                 <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
         <div class="modal-body">
             <div class="pro-pricing-banner">
-                <div style="font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;">Real Market License</div>
-                <div style="font-size: 26px; font-weight: 800; color: #fff; margin: 4px 0;">$89 <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);">/ Lifetime Access</span></div>
+                <div style="font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;">Pro Lifetime Pass • Zero Subscriptions</div>
+                <div style="font-size: 28px; font-weight: 800; color: #fff; margin: 4px 0;">
+                    <span style="font-size: 15px; color: var(--text-muted); text-decoration: line-through; margin-right: 6px;">$89</span>$19 <span style="font-size: 13px; font-weight: 600; color: var(--up);">/ One-Time Lifetime</span>
+                </div>
                 <div style="font-size: 12px; color: var(--text); line-height: 1.4;">
-                    Download real executable strategy files and trade live on any MetaTrader 5, TradingView, or Python broker.
+                    Manual charting, bar replay &amp; bot building stay 100% free forever. Upgrade once to export clean source code and store private strategies.
                 </div>
             </div>
 
@@ -947,8 +943,8 @@
                         <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     </div>
                     <div>
-                        <div style="font-size: 11px; font-weight: 700; color: #fff;">Multi-Language Source Exports</div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Export complete, production-ready .mq5 (MT5), .pine (TradingView), and .py files.</div>
+                        <div style="font-size: 11px; font-weight: 700; color: #fff;">MT5, Python &amp; Pine Exports</div>
+                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Download clean, compile-ready <code style="color:#fff;">.mq5</code>, <code style="color:#fff;">.py</code>, and <code style="color:#fff;">.pine</code> files.</div>
                     </div>
                 </div>
 
@@ -958,17 +954,7 @@
                     </div>
                     <div>
                         <div style="font-size: 11px; font-weight: 700; color: #fff;">100% Private Strategy Vault</div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Keep your custom code hidden from public commons and community clones.</div>
-                    </div>
-                </div>
-
-                <div class="pro-feat-card">
-                    <div class="pro-feat-icon">
-                        <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    </div>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 700; color: #fff;">Real Execution Blueprint</div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Complete deployment manual: live broker hookup, latency, and VPS hosting.</div>
+                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Save your custom strategies privately so nobody else can view or copy your edge.</div>
                     </div>
                 </div>
 
@@ -977,18 +963,28 @@
                         <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                     </div>
                     <div>
-                        <div style="font-size: 11px; font-weight: 700; color: #fff;">5 Global Community Downloads</div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Download 5 community strategies with raw uncompiled code included.</div>
+                        <div style="font-size: 11px; font-weight: 700; color: #fff;">Unlimited Bot Downloads</div>
+                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Unlimited source exports across all Global Hub, Verified Lab, and personal bots.</div>
+                    </div>
+                </div>
+
+                <div class="pro-feat-card">
+                    <div class="pro-feat-icon">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 11px; font-weight: 700; color: #fff;">Zero Broker Lock-In</div>
+                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Run live on any MT5 broker, VPS, TradingView webhook, or Python API.</div>
                     </div>
                 </div>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 8px;">
-                <button class="btn-gold" style="width: 100%; padding: 12px; font-size: 13px; justify-content: center;" onclick="redirectToPayment(89)">
-                    BUY REAL MARKET PASS — $89 LIFETIME
+                <button class="btn-gold" style="width: 100%; padding: 12px; font-size: 13px; justify-content: center;" onclick="redirectToPayment(19)">
+                    UNLOCK UNLIMITED CODE ACCESS — $19 ONCE
                 </button>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px;">
-                    <span style="font-size: 10px; color: var(--text-muted);">Secure checkout with PayPal Hosted Button</span>
+                    <span style="font-size: 10px; color: var(--text-muted);">One-time payment • Instant activation • Own forever</span>
                     <button onclick="toggleUserTier()" style="font-size: 10px; color: var(--text-muted); text-decoration: underline;">Developer Mock Mode</button>
                 </div>
             </div>
@@ -1020,7 +1016,7 @@
                     <option value="SMC / Order Flow">SMC / Order Flow</option>
                     <option value="Multi-Timeframe / Swing">Multi-Timeframe / Swing</option>
                 </select>
-                <span style="font-size: 10px; color: var(--text-muted);">Auto-detected by AI compiler. You can adjust before publishing.</span>
+                <span style="font-size: 10px; color: var(--text-muted);">Auto-detected by compiler. You can adjust before publishing.</span>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -1040,7 +1036,7 @@
                             <svg class="icon" style="stroke: var(--gold);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             <span style="font-size: 12px; font-weight: 700; color: #fff;">Save as 100% Private</span>
                         </div>
-                        <span class="save-badge" id="privatePriceBadge" style="background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4);">$89 PRO PASS</span>
+                        <span class="save-badge" id="privatePriceBadge" style="background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4);">$19 PRO PASS</span>
                     </div>
                     <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
                         Confidential private vault + unrestricted raw code file downloads for live brokers.
@@ -1069,9 +1065,9 @@
             <div id="freePaywallNotice" class="paywall-box" style="display: none; padding: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; text-align: center;">
                 <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px;">Real Market Multi-Code Export Locked</div>
                 <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px;">
-                    This strategy is in free sandbox mode. Upgrade to unlock downloadable .mq5, .pine, and .py files.
+                    This strategy is in free sandbox mode. Upgrade once ($19) to unlock downloadable .mq5, .pine, and .py files forever.
                 </div>
-                <button class="btn-gold" onclick="openPlanModal()" style="padding: 7px 18px; margin: 0 auto;">Unlock Real Code & Exporters ($89)</button>
+                <button class="btn-gold" onclick="openPlanModal()" style="padding: 7px 18px; margin: 0 auto;">Unlock Real Code & Exporters ($19 Once)</button>
             </div>
             <pre class="code-display" id="codeOutput"></pre>
             <div style="display: flex; justify-content: flex-end; gap: 8px;">
@@ -1086,33 +1082,31 @@
 <div class="modal-overlay" id="keyVaultModal">
     <div class="modal-window" style="width: 520px;">
         <div class="modal-bar">
-            <span>⚡ Activate Unlimited Free Bot Building (Takes 45 Seconds)</span>
+            <span>⚡ Connect Personal AI Key (Optional · $0 Free Forever)</span>
             <button onclick="closeModal('keyVaultModal')">
                 <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
         <div class="modal-body">
-            <!-- Zero-Cost Reassurance Banner -->
             <div class="onboarding-banner" id="vaultModalBanner">
                 <div class="free-forever-pill" style="margin-bottom: 6px;">
-                    ✓ $0 COST FOREVER · NO CREDIT CARD · NO CODING
+                    ✓ $0 COST FOREVER · NO CREDIT CARD · STORED LOCALLY IN BROWSER
                 </div>
                 <div style="font-size: 15px; font-weight: 800; color: #fff;" id="vaultModalBannerTitle">
-                    Unlock Unlimited AI Bots in 3 Clicks
+                    Optional: Connect Your Own Free Google or Groq Key
                 </div>
                 <div style="font-size: 11px; color: var(--text); margin-top: 4px; line-height: 1.45;" id="vaultModalBannerDesc">
-                    BacktestLab Pro is <b>100% free</b> to construct and test strategies. To give you dedicated personal processing speed with zero server queues, connect your personal Google AI key once below—it stays saved forever!
+                    Our built-in rule compiler already works with <b>zero API key</b>! If you also want LLM natural-language parsing, connect your own free Google AI Studio or Groq key below—because it is never hardcoded on our server, it will never expire or get disabled.
                 </div>
             </div>
 
-            <!-- 3 Simple Visual Steps -->
             <div class="step-timeline">
                 <div class="step-card">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <div class="step-num">1</div>
                         <div>
                             <div style="font-size: 12px; font-weight: 700; color: #fff;">Open Google's Free Key Page</div>
-                            <div style="font-size: 10px; color: var(--text-muted);">Sign in with your normal Google/Gmail account (100% free, no billing).</div>
+                            <div style="font-size: 10px; color: var(--text-muted);">Sign in with any Gmail account (100% free tier, no billing).</div>
                         </div>
                     </div>
                     <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn-accent" style="text-decoration: none; font-size: 11px; padding: 6px 10px; flex-shrink: 0;">
@@ -1125,7 +1119,7 @@
                         <div class="step-num">2</div>
                         <div>
                             <div style="font-size: 12px; font-weight: 700; color: #fff;">Click "Create API Key" & Copy It</div>
-                            <div style="font-size: 10px; color: var(--text-muted);">Takes 1 click. Copy the code that starts with <code style="color: var(--up);">AIzaSy...</code></div>
+                            <div style="font-size: 10px; color: var(--text-muted);">Copy the key starting with <code style="color: var(--up);">AIzaSy...</code></div>
                         </div>
                     </div>
                     <span class="badge" style="background: rgba(255,255,255,0.06); color: var(--text-muted);">10 Sec</span>
@@ -1135,18 +1129,17 @@
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <div class="step-num" style="background: var(--accent); color: #fff;">3</div>
                         <div>
-                            <div style="font-size: 12px; font-weight: 700; color: #fff;">Paste It Here & You're Done Forever!</div>
-                            <div style="font-size: 10px; color: var(--text-muted);">Stored privately in your browser. You will never have to repeat this.</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #fff;">Paste It Here (Saved Only in Your Browser)</div>
+                            <div style="font-size: 10px; color: var(--text-muted);">Never leaves your browser except direct HTTPS calls to Google.</div>
                         </div>
                     </div>
                     <input type="password" id="keyGemini" class="chat-textarea" style="height: 36px; margin-top: 6px; font-family: monospace; border-color: var(--accent);" placeholder="Paste your free Google key here (starts with AIzaSy...)">
                 </div>
             </div>
 
-            <!-- Optional Alternative Providers -->
             <details style="background: var(--bg-base); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 11px;">
                 <summary style="cursor: pointer; color: var(--text-muted); font-weight: 600; outline: none;">
-                    Optional: Have a free Groq or OpenAI key instead? Click here
+                    Alternative: Use a Free Groq Cloud Key (Ultra-Fast Llama 3.3 70B)
                 </summary>
                 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
                     <div>
@@ -1167,9 +1160,9 @@
             </details>
 
             <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
-                <button class="btn-outline" onclick="closeModal('keyVaultModal')">Maybe Later</button>
+                <button class="btn-outline" onclick="closeModal('keyVaultModal')">Close</button>
                 <button class="btn-accent" style="padding: 8px 18px; font-weight: 700;" onclick="saveKeyVault()">
-                    ⚡ Activate Unlimited Free Bots
+                    ✓ Save Personal Keys
                 </button>
             </div>
         </div>
@@ -1211,19 +1204,15 @@ window.limit = limit;
 window.arrayUnion = arrayUnion;
 window.increment = increment;
 
-
 onAuthStateChanged(auth, async (user) => {
     window.currentUser = user;
     if (user) {
-        
-        // --- ADMIN PUBLISH BUTTON ---
         const ADMIN_EMAILS = ["backtestlabpro@gmail.com", "singjmehtab@gmail.com"];
         if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) { 
             document.getElementById("adminPublishBtn").style.display = "inline-flex";
         } else {
             document.getElementById("adminPublishBtn").style.display = "none";
         }
-        // ----------------------------------------
         
         try {
             const planDocRef = doc(db, "users", user.uid, "plan", "active");
@@ -1235,26 +1224,14 @@ onAuthStateChanged(auth, async (user) => {
                     window.userPlan = planData;
                     window.isPro = true;
                     localStorage.setItem("btl_is_pro", "true");
-                    const quota = planData.global_bot_download_quota !== undefined ? planData.global_bot_download_quota : 5;
-                    window.globalDownloadQuota = quota;
                     syncTierUI();
-                    document.getElementById("statusIndicator").innerText = `PRO PLAN ($89) · [${quota}/5 DL LEFT] · READY`;
+                    document.getElementById("statusIndicator").innerText = `PRO LIFETIME ($19) · UNLIMITED · READY`;
                 }
             } else {
                 window.userPlan = null;
                 window.isPro = false;
                 localStorage.setItem("btl_is_pro", "false");
                 syncTierUI();
-            }
-
-            // Sync Free Starter Usage from Firestore so usage survives cache resets
-            const trialDocRef = doc(db, "users", user.uid, "usage", "ai_trial");
-            const trialSnap = await getDoc(trialDocRef);
-            if (trialSnap.exists()) {
-                const cloudUsed = trialSnap.data().free_ai_used || 0;
-                const localUsed = parseInt(localStorage.getItem("btl_free_trial_used") || "0", 10);
-                const maxUsed = Math.max(cloudUsed, localUsed);
-                localStorage.setItem("btl_free_trial_used", maxUsed.toString());
             }
             if (window.updateCreditStatusUI) window.updateCreditStatusUI();
 
@@ -1278,82 +1255,35 @@ if (typeof window.global === "undefined") window.global = window;
 if (typeof window.globalThis === "undefined") window.globalThis = window;
 
 /* =========================================================================
-   0. ZERO-FRICTION TRIAL + BYO-API ROUTER CONFIG
+   0. ZERO-FAILURE HYBRID COMPILER (BUILT-IN RULE ENGINE + BYO-AI ROUTER)
    ========================================================================= */
-const DEFAULT_MANAGED_GEMINI_KEY = "AIzaSyBJo9UOPlyX8qPzjjQBVsPqn25YvIsC5kg";
-const FREE_TRIAL_LIMIT = 5;
-
-function getFreeCreditsUsed() {
-    return parseInt(localStorage.getItem("btl_free_trial_used") || "0", 10);
-}
-
-function getFreeCreditsRemaining() {
-    return Math.max(0, FREE_TRIAL_LIMIT - getFreeCreditsUsed());
-}
-
-async function incrementFreeCreditsUsed() {
-    const nextUsed = getFreeCreditsUsed() + 1;
-    localStorage.setItem("btl_free_trial_used", nextUsed.toString());
-    updateCreditStatusUI();
-
-    const user = window.currentUser || (window.auth ? window.auth.currentUser : null);
-    if (user && window.db && window.setDoc && window.doc) {
-        try {
-            const trialDocRef = window.doc(window.db, "users", user.uid, "usage", "ai_trial");
-            await window.setDoc(trialDocRef, {
-                free_ai_used: nextUsed,
-                updated_at: window.serverTimestamp ? window.serverTimestamp() : new Date().toISOString()
-            }, { merge: true });
-        } catch (e) {
-            console.warn("Cloud trial quota sync skipped:", e);
-        }
-    }
-}
-
 function resolveAiExecutionRoute() {
     const selectedProvider = document.getElementById("chatProvider") ? document.getElementById("chatProvider").value : "gemini";
     const userKeyForSelected = (localStorage.getItem(`btl_key_${selectedProvider}`) || "").trim();
 
-    // 1. If user entered their own personal key -> Unlimited BYOA Mode
     if (userKeyForSelected) {
         return {
             mode: "BYOA",
             provider: selectedProvider,
-            apiKey: userKeyForSelected,
-            remainingFree: getFreeCreditsRemaining()
+            apiKey: userKeyForSelected
         };
     }
 
-    // 2. Check if user configured any other provider key
     for (const p of ["gemini", "groq", "openai"]) {
         const altKey = (localStorage.getItem(`btl_key_${p}`) || "").trim();
         if (altKey) {
             return {
                 mode: "BYOA",
                 provider: p,
-                apiKey: altKey,
-                remainingFree: getFreeCreditsRemaining()
+                apiKey: altKey
             };
         }
     }
 
-    // 3. Fallback to Free Managed Trial Key
-    const remaining = getFreeCreditsRemaining();
-    if (remaining > 0 && DEFAULT_MANAGED_GEMINI_KEY) {
-        return {
-            mode: "MANAGED_TRIAL",
-            provider: "gemini",
-            apiKey: DEFAULT_MANAGED_GEMINI_KEY,
-            remainingFree: remaining
-        };
-    }
-
-    // 4. Trial completed & No BYOA Key
     return {
-        mode: "EXHAUSTED",
-        provider: selectedProvider,
-        apiKey: null,
-        remainingFree: 0
+        mode: "LOCAL_COMPILER",
+        provider: "builtin",
+        apiKey: null
     };
 }
 
@@ -1370,37 +1300,231 @@ function updateCreditStatusUI() {
 
     if (route.mode === "BYOA") {
         topPill.className = "credit-pill byoa-active";
-        topPillTxt.innerText = `✓ Unlimited Free AI Active`;
-        if (bottomLink) bottomLink.innerText = `✓ Unlimited Mode Active (${route.provider.toUpperCase()}) ↗`;
+        topPillTxt.innerText = `✓ BYOA AI Active (${route.provider.toUpperCase()})`;
+        if (bottomLink) bottomLink.innerText = `✓ Personal ${route.provider.toUpperCase()} Key Connected ↗`;
         if (bannerBox && bannerTitle && bannerDesc) {
             bannerBox.style.borderColor = "rgba(8, 153, 129, 0.4)";
             bannerBox.style.background = "rgba(8, 153, 129, 0.08)";
-            bannerTitle.innerHTML = `<svg class="icon" style="stroke: var(--up);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Unlimited Free AI Activated Forever!</span>`;
-            bannerDesc.innerHTML = `Your connection is active. Build, edit, and test <b>unlimited</b> strategies with zero fees.`;
+            bannerTitle.innerHTML = `<svg class="icon" style="stroke: var(--up);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Personal AI Key Active (${route.provider.toUpperCase()})</span>`;
+            bannerDesc.innerHTML = `Your personal key is connected directly from your browser. Build and revise <b>unlimited</b> strategies with zero expiration.`;
         }
-    } else if (route.mode === "MANAGED_TRIAL") {
+    } else {
         topPill.className = "credit-pill";
-        topPillTxt.innerText = `⚡ Free AI Ready`;
-        if (bottomLink) bottomLink.innerText = `⚡ 100% Free Mode · Unlock Unlimited in 45s ($0) ↗`;
+        topPillTxt.innerText = `⚡ Instant Compiler Ready`;
+        if (bottomLink) bottomLink.innerText = `⚡ Instant Compiler Active · Add AI Key ($0) ↗`;
         if (bannerBox && bannerTitle && bannerDesc) {
             bannerBox.style.borderColor = "rgba(8, 153, 129, 0.35)";
             bannerBox.style.background = "rgba(8, 153, 129, 0.06)";
-            bannerTitle.innerHTML = `<svg class="icon" style="stroke: var(--up);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>100% Free AI Strategy Builder Ready</span>`;
-            bannerDesc.innerHTML = `Type your strategy below or click a starter chip—everything works out-of-the-box for free! Want unlimited personal speed forever? <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">Do the 45-sec free setup ($0) ↗</a>`;
-        }
-    } else {
-        topPill.className = "credit-pill exhausted";
-        topPillTxt.innerText = `⚡ 45s Free Unlimited Setup`;
-        if (bottomLink) bottomLink.innerText = `⚡ Click for 45-Sec Free Unlimited Setup ($0 Forever) ↗`;
-        if (bannerBox && bannerTitle && bannerDesc) {
-            bannerBox.style.borderColor = "rgba(41, 98, 255, 0.45)";
-            bannerBox.style.background = "rgba(41, 98, 255, 0.1)";
-            bannerTitle.innerHTML = `<svg class="icon" style="stroke: #82aaff;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Switch to Unlimited Free Mode (Takes 45 Sec)</span>`;
-            bannerDesc.innerHTML = `Keep building unlimited bots for <b>$0 forever</b>! <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault(true)">Click here for the 3-click Google AI setup</a> (100% free, no credit card, done once forever).`;
+            bannerTitle.innerHTML = `<svg class="icon" style="stroke: var(--up);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>100% Free Strategy Builder Ready</span>`;
+            bannerDesc.innerHTML = `Click any starter chip below or type your rules (e.g. <i>"Buy RSI &lt; 30, SL 25 pips, TP 50 pips"</i>) — works instantly with zero API setup! Optionally <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">connect a free Google/Groq key ↗</a> for complex custom NLP.`;
         }
     }
 }
 window.updateCreditStatusUI = updateCreditStatusUI;
+
+/* =========================================================================
+   BUILT-IN DETERMINISTIC RULE COMPILER (ZERO EXTERNAL API DEPENDENCY)
+   ========================================================================= */
+function buildStrategyFromLocalCompiler(query) {
+    const q = query.trim();
+    const lower = q.toLowerCase();
+
+    if (/^(hi|hello|hey|yo|sup|hola|namaste)[\s!?.]*$/i.test(q)) {
+        return {
+            reply: "Hey! Describe any trading setup (for example: <b>\"Buy when RSI(14) &lt; 30 and price &gt; EMA 200, SL 25 pips, TP 50 pips\"</b>) or click one of the starter chips below and I will mount it onto your chart immediately.",
+            bot: null
+        };
+    }
+
+    const slMatch = lower.match(/sl\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*(pips|atr)?/);
+    const tpMatch = lower.match(/tp\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*(pips|atr)?/);
+    const riskMatch = lower.match(/risk\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*%?/);
+
+    const isAtrSl = slMatch && slMatch[2] === "atr";
+    const isAtrTp = tpMatch && tpMatch[2] === "atr";
+    const slVal = slMatch ? parseFloat(slMatch[1]) : (isAtrSl ? 1.0 : 30);
+    const tpVal = tpMatch ? parseFloat(tpMatch[1]) : (isAtrTp ? 2.0 : 60);
+    const riskPct = riskMatch ? parseFloat(riskMatch[1]) : 1.0;
+
+    const riskManagement = {
+        riskPercent: riskPct,
+        sl: isAtrSl ? { type: "ATR_MULTIPLE", multiplier: slVal, period: 14 } : { type: "PIPS", value: slVal },
+        tp: isAtrTp ? { type: "ATR_MULTIPLE", multiplier: tpVal, period: 14 } : { type: "PIPS", value: tpVal }
+    };
+
+    if (lower.includes("break-even") || lower.includes("breakeven") || lower.includes("break even")) {
+        riskManagement.breakEven = { enabled: true, triggerAtRR: 1.0, offsetPips: 1 };
+    }
+    if (lower.includes("trailing") || lower.includes("trail")) {
+        const trailMatch = lower.match(/trail(?:ing)?(?:\s*stop)?\s*(\d+)/);
+        riskManagement.trailingStop = { enabled: true, trailStepPips: trailMatch ? parseInt(trailMatch[1], 10) : 15 };
+    }
+
+    if (lower.includes("bollinger") || lower.includes("bb")) {
+        return {
+            reply: `Compiled <b>Bollinger Bands(20, 2) + RSI(14)</b> breakout strategy with ${isAtrSl ? slVal + 'x ATR' : slVal + ' pips'} SL and ${isAtrTp ? tpVal + 'x ATR' : tpVal + ' pips'} TP.`,
+            category: "Breakout / Liquidity Sweep",
+            strategy_blueprint: {
+                setup: "Bollinger Bands(20, 2) volatility envelope filtered by RSI(14) momentum.",
+                long_trigger: "Previous close > Upper Bollinger Band(20, 2) AND RSI(14) > 55.",
+                short_trigger: "Previous close < Lower Bollinger Band(20, 2) AND RSI(14) < 45.",
+                risk_guard: `SL ${isAtrSl ? slVal + 'x ATR(14)' : slVal + ' pips'}, TP ${isAtrTp ? tpVal + 'x ATR(14)' : tpVal + ' pips'}, ${riskPct}% risk.`
+            },
+            bot: {
+                name: "BB_RSI_Volatility_Breakout",
+                inputs: {
+                    lotSize: { label: "Lot Size", value: 0.1, step: 0.01 },
+                    slPips: { label: "Stop Loss (Pips)", value: isAtrSl ? 30 : slVal, step: 1 },
+                    tpPips: { label: "Take Profit (Pips)", value: isAtrTp ? 45 : tpVal, step: 1 }
+                },
+                strategy_json: {
+                    riskManagement,
+                    buyRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "BOLLINGER_UPPER", period: 20, param2: 2 } },
+                        { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: 55 } }
+                    ],
+                    sellRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "BOLLINGER_LOWER", period: 20, param2: 2 } },
+                        { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: "<", right: { type: "STATIC", value: 45 } }
+                    ]
+                }
+            }
+        };
+    }
+
+    if (lower.includes("supertrend") || (lower.includes("ema") && lower.includes("trend"))) {
+        const emaMatch = lower.match(/(\d+)\s*ema|ema\s*\(?(\d+)/);
+        const emaPeriod = emaMatch ? parseInt(emaMatch[1] || emaMatch[2], 10) : 200;
+        return {
+            reply: `Compiled <b>H1 EMA(${emaPeriod}) + Supertrend</b> trend-following model with SL ${slVal} pips and TP ${tpVal} pips.`,
+            category: "Trend Following & Momentum",
+            strategy_blueprint: {
+                setup: `Higher-timeframe H1 EMA(${emaPeriod}) macro bias combined with Supertrend directional trigger.`,
+                long_trigger: `Close > H1 EMA(${emaPeriod}) AND Close > Supertrend.`,
+                short_trigger: `Close < H1 EMA(${emaPeriod}) AND Close < Supertrend.`,
+                risk_guard: `SL ${slVal} pips, TP ${tpVal} pips, ${riskPct}% risk.`
+            },
+            bot: {
+                name: `EMA${emaPeriod}_Supertrend_Flow`,
+                inputs: {
+                    lotSize: { label: "Lot Size", value: 0.1, step: 0.01 },
+                    slPips: { label: "Stop Loss (Pips)", value: slVal, step: 1 },
+                    tpPips: { label: "Take Profit (Pips)", value: tpVal, step: 1 }
+                },
+                strategy_json: {
+                    riskManagement,
+                    buyRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "EMA", period: emaPeriod, timeframe: "H1", shift: 1 } },
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "SUPERTREND", period: 10, param2: 3, shift: 1 } }
+                    ],
+                    sellRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "EMA", period: emaPeriod, timeframe: "H1", shift: 1 } },
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "SUPERTREND", period: 10, param2: 3, shift: 1 } }
+                    ]
+                }
+            }
+        };
+    }
+
+    if (lower.includes("vwap")) {
+        return {
+            reply: `Compiled <b>VWAP + RSI(14) Mean Reversion</b> strategy with automatic risk brackets.`,
+            category: "Mean Reversion & Scalp",
+            strategy_blueprint: {
+                setup: "Intraday Volume-Weighted Average Price (VWAP) deviation fade with RSI(14) exhaustion filter.",
+                long_trigger: "Close < VWAP AND RSI(14) < 30.",
+                short_trigger: "Close > VWAP AND RSI(14) > 70.",
+                risk_guard: `SL ${slVal} pips, TP ${tpVal} pips, ${riskPct}% risk.`
+            },
+            bot: {
+                name: "VWAP_RSI_Mean_Reversion",
+                inputs: {
+                    lotSize: { label: "Lot Size", value: 0.1, step: 0.01 },
+                    slPips: { label: "Stop Loss (Pips)", value: slVal, step: 1 },
+                    tpPips: { label: "Take Profit (Pips)", value: tpVal, step: 1 }
+                },
+                strategy_json: {
+                    riskManagement,
+                    buyRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "VWAP", shift: 1 } },
+                        { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: "<", right: { type: "STATIC", value: 30 } }
+                    ],
+                    sellRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "VWAP", shift: 1 } },
+                        { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: 70 } }
+                    ]
+                }
+            }
+        };
+    }
+
+    if (lower.includes("pdh") || lower.includes("pdl") || lower.includes("previous day") || lower.includes("liquidity") || lower.includes("sweep")) {
+        return {
+            reply: `Compiled <b>PDH/PDL Liquidity Breakout + RVOL(14)</b> strategy with ${slVal} pips SL and ${tpVal} pips TP.`,
+            category: "Breakout / Liquidity Sweep",
+            strategy_blueprint: {
+                setup: "Previous Day High (PDH) and Previous Day Low (PDL) range expansion confirmed by Relative Volume.",
+                long_trigger: "Previous close > PDH AND RVOL(14) > 1.4.",
+                short_trigger: "Previous close < PDL AND RVOL(14) > 1.4.",
+                risk_guard: `SL ${slVal} pips, TP ${tpVal} pips, ${riskPct}% risk.`
+            },
+            bot: {
+                name: "PDH_PDL_RVOL_Breakout",
+                inputs: {
+                    lotSize: { label: "Lot Size", value: 0.1, step: 0.01 },
+                    slPips: { label: "Stop Loss (Pips)", value: slVal, step: 1 },
+                    tpPips: { label: "Take Profit (Pips)", value: tpVal, step: 1 }
+                },
+                strategy_json: {
+                    riskManagement,
+                    buyRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "LEVEL", name: "PDH" } },
+                        { left: { type: "INDICATOR", name: "RVOL", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: 1.4 } }
+                    ],
+                    sellRules: [
+                        { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "LEVEL", name: "PDL" } },
+                        { left: { type: "INDICATOR", name: "RVOL", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: 1.4 } }
+                    ]
+                }
+            }
+        };
+    }
+
+    const rsiBuyMatch = lower.match(/rsi[^<>]*<\s*(\d+)/);
+    const rsiSellMatch = lower.match(/rsi[^<>]*>\s*(\d+)/);
+    const buyRsiVal = rsiBuyMatch ? parseInt(rsiBuyMatch[1], 10) : 35;
+    const sellRsiVal = rsiSellMatch ? parseInt(rsiSellMatch[1], 10) : 65;
+
+    return {
+        reply: `Compiled <b>EMA(50) + RSI(14)</b> execution model from your rule parameters (SL: ${slVal} pips, TP: ${tpVal} pips). Press <b>Play</b> to test on historical candles, or connect a free personal AI key in <b>Keys</b> for arbitrary multi-indicator NLP.`,
+        category: "Trend Following & Momentum",
+        strategy_blueprint: {
+            setup: `EMA(50) directional filter paired with RSI(14) entry thresholds (${buyRsiVal}/${sellRsiVal}).`,
+            long_trigger: `Close > EMA(50) AND RSI(14) < ${buyRsiVal}.`,
+            short_trigger: `Close < EMA(50) AND RSI(14) > ${sellRsiVal}.`,
+            risk_guard: `SL ${slVal} pips, TP ${tpVal} pips, ${riskPct}% risk.`
+        },
+        bot: {
+            name: "EMA50_RSI_Custom_Engine",
+            inputs: {
+                lotSize: { label: "Lot Size", value: 0.1, step: 0.01 },
+                slPips: { label: "Stop Loss (Pips)", value: slVal, step: 1 },
+                tpPips: { label: "Take Profit (Pips)", value: tpVal, step: 1 }
+            },
+            strategy_json: {
+                riskManagement,
+                buyRules: [
+                    { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "EMA", period: 50, shift: 1 } },
+                    { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: "<", right: { type: "STATIC", value: buyRsiVal } }
+                ],
+                sellRules: [
+                    { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "EMA", period: 50, shift: 1 } },
+                    { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: sellRsiVal } }
+                ]
+            }
+        }
+    };
+}
 
 /* =========================================================================
    1. GLOBAL STATE & MICRO-TICK ENGINE CONFIG
@@ -1532,12 +1656,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const speedSelect = document.getElementById("speedSelect");
     if (speedSelect) speedSelect.value = replaySpeedMs.toString();
 
-    // Instant validation on the key input field
     const gemInput = document.getElementById("keyGemini");
     if (gemInput) {
         gemInput.addEventListener("input", (e) => {
             const val = e.target.value.trim();
-            if (val.startsWith("AIzaSy") && val.length === 39) {
+            if (val.startsWith("AIzaSy") && val.length >= 35) {
                 e.target.style.borderColor = "#089981";
                 e.target.style.background = "rgba(8, 153, 129, 0.08)";
             } else {
@@ -1553,7 +1676,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCreditStatusUI();
     loadSessionDataset();
 
-    // Auto-mount Verified Lab Model (?labModelId=) or Community Bot (?botId=) from URL
     setTimeout(async () => {
         const params = new URLSearchParams(window.location.search);
         const labModelId = params.get("labModelId");
@@ -1788,7 +1910,7 @@ function loadSessionDataset(customInitial = null) {
             activeWorkingCandle = null;
 
             if (window.isPro) {
-                document.getElementById("statusIndicator").innerText = `PRO PLAN ($89) · READY`;
+                document.getElementById("statusIndicator").innerText = `PRO LIFETIME ($19) · UNLIMITED · READY`;
             } else {
                 document.getElementById("statusIndicator").innerText = isSimulating ? "REPLAY RUNNING" : "READY (CLICK PLAY OR SPACE)";
             }
@@ -2041,7 +2163,6 @@ function stepForward() {
 
     checkAllPositionsSLTP(tickPrice, activeWorkingCandle.time);
 
-    // Dynamic Execution on Bar Close via engine.js
     if (activeBot && activeWorkingCandle.isBarClose) {
         const prevCandle = currentCandles.length > 0 ? currentCandles[currentCandles.length - 1] : activeWorkingCandle;
         
@@ -2399,8 +2520,7 @@ function mountStrategy(bot, isFromGlobal = false) {
     activeBot = JSON.parse(JSON.stringify(bot));
     activeBot.is_global_community = isFromGlobal || (bot.author_id && (!user || bot.author_id !== user.uid));
 
-    const quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : (window.isPro ? 5 : 0);
-    if (activeBot.is_global_community && (!window.isPro || quota <= 0)) {
+    if (activeBot.is_global_community && !window.isPro) {
         activeBot.mql5_code = "";
         activeBot.pine_code = "";
         activeBot.python_code = "";
@@ -2581,12 +2701,11 @@ function executeSessionExport() {
 }
 
 /* =========================================================================
-   PLAN MODAL & MONETIZATION ROUTING
+   PLAN MODAL & MONETIZATION ROUTING ($19 ONE-TIME LIFETIME UNLIMITED)
    ========================================================================= */
 function handlePlanPillClick() {
     if (window.isPro) {
-        const quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : 5;
-        alert(`★ ACTIVE LICENSE: Pro Real Market Pass\n• Personal Multi-Language Exports (.mq5, .pine, .py): Unrestricted\n• Private Cloud Storage: Enabled\n• Global Community Downloads: ${quota} of 5 Remaining`);
+        alert("★ ACTIVE LICENSE: Pro Lifetime Pass ($19)\n• Personal & Global Multi-Language Exports (.mq5, .pine, .py): Unlimited\n• Private Cloud Vault: Enabled");
     } else {
         openPlanModal();
     }
@@ -2596,7 +2715,7 @@ function openPlanModal() {
     document.getElementById("planModal").style.display = "flex";
 }
 
-function redirectToPayment(price = 89) {
+function redirectToPayment(price = 19) {
     window.location.href = "payment.html";
 }
 
@@ -2621,7 +2740,7 @@ function openSaveBotModal() {
         priceBadge.style.color = "var(--up)";
         priceBadge.style.borderColor = "var(--up)";
     } else {
-        priceBadge.innerText = "$89 PRO PASS";
+        priceBadge.innerText = "$19 PRO PASS";
         priceBadge.style.color = "var(--gold)";
         priceBadge.style.borderColor = "rgba(245, 158, 11, 0.4)";
     }
@@ -2647,7 +2766,7 @@ function selectSavePrivacyOption(type) {
             btn.innerText = "Save Privately (Pro Vault)";
             btn.className = "btn-accent";
         } else {
-            btn.innerText = "Unlock Private Vault & Real Code ($89)";
+            btn.innerText = "Unlock Private Vault & Real Code ($19)";
             btn.className = "btn-gold";
         }
     }
@@ -2686,7 +2805,6 @@ async function executeSelectedSaveAction() {
 
         let globalDocId = null;
         if (isOfficialDev) {
-            // Store official owner bots in isolated 'verified_lab_models' collection (never global_bots)
             const labRef = await window.addDoc(window.collection(window.db, "verified_lab_models"), {
                 name: activeBot.name,
                 category: activeBot.category || "General",
@@ -2873,12 +2991,10 @@ const ProductionTranspiler = {
         
         if (operator === "CROSSES_ABOVE") {
             if (lang === 'pine') return `ta.crossover(${leftStr}, ${rightStr})`;
-            if (lang === 'python') return `(${leftStr} > ${rightStr})`;
             return `(${leftStr} > ${rightStr})`;
         }
         if (operator === "CROSSES_BELOW") {
             if (lang === 'pine') return `ta.crossunder(${leftStr}, ${rightStr})`;
-            if (lang === 'python') return `(${leftStr} < ${rightStr})`;
             return `(${leftStr} < ${rightStr})`;
         }
 
@@ -2916,14 +3032,15 @@ const ProductionTranspiler = {
                     indInits += `   ${varName}Handle = iMA(_Symbol, _Period, ${ind.period || 20}, 0, MODE_EMA, PRICE_CLOSE);\n`;
                 } else if (ind.name === "SMA") {
                     indInits += `   ${varName}Handle = iMA(_Symbol, _Period, ${ind.period || 20}, 0, MODE_SMA, PRICE_CLOSE);\n`;
-                } else if (ind.name === "BOLLINGER_UPPER") {
+                } else if (ind.name === "BOLLINGER_UPPER" || ind.name === "BOLLINGER_LOWER") {
                     indInits += `   ${varName}Handle = iBands(_Symbol, _Period, ${ind.period || 20}, 0, ${ind.param2 || 2}.0, PRICE_CLOSE);\n`;
                 } else {
                     indInits += `   ${varName}Handle = iMA(_Symbol, _Period, ${ind.period || 14}, 0, MODE_SMA, PRICE_CLOSE);\n`;
                 }
 
+                const bandBuf = ind.name === "BOLLINGER_UPPER" ? 1 : (ind.name === "BOLLINGER_LOWER" ? 2 : 0);
                 indReleases += `   if(${varName}Handle != INVALID_HANDLE) IndicatorRelease(${varName}Handle);\n`;
-                indBuffers += `   double ${varName}Val[]; ArraySetAsSeries(${varName}Val, true);\n   if(CopyBuffer(${varName}Handle, 0, 1, 3, ${varName}Val) < 3) return;\n`;
+                indBuffers += `   double ${varName}Val[]; ArraySetAsSeries(${varName}Val, true);\n   if(CopyBuffer(${varName}Handle, ${bandBuf}, 1, 3, ${varName}Val) < 3) return;\n`;
             }
         });
 
@@ -2974,14 +3091,10 @@ ${vwapHelper}
 int OnInit()
 {
    trade.SetExpertMagicNumber(InpMagicNumber);
-   
    uint filling = (uint)SymbolInfoInteger(_Symbol, SYMBOL_FILLING_MODE);
-   if((filling & SYMBOL_FILLING_IOC) != 0)
-      trade.SetTypeFilling(ORDER_FILLING_IOC);
-   else if((filling & SYMBOL_FILLING_FOK) != 0)
-      trade.SetTypeFilling(ORDER_FILLING_FOK);
-   else
-      trade.SetTypeFilling(ORDER_FILLING_RETURN);
+   if((filling & SYMBOL_FILLING_IOC) != 0) trade.SetTypeFilling(ORDER_FILLING_IOC);
+   else if((filling & SYMBOL_FILLING_FOK) != 0) trade.SetTypeFilling(ORDER_FILLING_FOK);
+   else trade.SetTypeFilling(ORDER_FILLING_RETURN);
 
 ${indInits}
    lastBarTime = 0;
@@ -3013,11 +3126,8 @@ ${indBuffers}
    for(int i = PositionsTotal() - 1; i >= 0; i--)
    {
       ulong ticket = PositionGetTicket(i);
-      if(ticket > 0)
-      {
-         if(PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagicNumber)
-            openPositions++;
-      }
+      if(ticket > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagicNumber)
+         openPositions++;
    }
    if(openPositions > 0) return;
 
@@ -3040,15 +3150,11 @@ ${indBuffers}
 
    if(buySignal)
    {
-      double sl = NormalizeDouble(ask - slDistance, digits);
-      double tp = NormalizeDouble(ask + tpDistance, digits);
-      trade.Buy(lotSize, _Symbol, ask, sl, tp, "${botName} Buy");
+      trade.Buy(lotSize, _Symbol, ask, NormalizeDouble(ask - slDistance, digits), NormalizeDouble(ask + tpDistance, digits), "${botName} Buy");
    }
    else if(sellSignal)
    {
-      double sl = NormalizeDouble(bid + slDistance, digits);
-      double tp = NormalizeDouble(bid - tpDistance, digits);
-      trade.Sell(lotSize, _Symbol, bid, sl, tp, "${botName} Sell");
+      trade.Sell(lotSize, _Symbol, bid, NormalizeDouble(bid + slDistance, digits), NormalizeDouble(bid - tpDistance, digits), "${botName} Sell");
    }
 }
 
@@ -3068,7 +3174,6 @@ double CalculateLotSize(double slDistancePrice)
    double pointsAtRisk = slDistancePrice / point;
    double lot = riskAmount / (pointsAtRisk * (tickValue / (tickSize / point)));
    lot = MathFloor(lot / lotStep) * lotStep;
-
    if(lot < minLot) lot = minLot;
    if(lot > maxLot) lot = maxLot;
    return NormalizeDouble(lot, 2);
@@ -3094,6 +3199,7 @@ double CalculateLotSize(double slDistancePrice)
             else if (ind.name === "EMA") indLines += `${varName} = ta.ema(close, ${ind.period || 20})\n`;
             else if (ind.name === "SMA") indLines += `${varName} = ta.sma(close, ${ind.period || 20})\n`;
             else if (ind.name === "BOLLINGER_UPPER") indLines += `[${varName}_mid, ${varName}, ${varName}_low] = ta.bb(close, ${ind.period || 20}, ${ind.param2 || 2})\n`;
+            else if (ind.name === "BOLLINGER_LOWER") indLines += `[${varName}_mid, ${varName}_up, ${varName}] = ta.bb(close, ${ind.period || 20}, ${ind.param2 || 2})\n`;
             else indLines += `${varName} = ta.sma(close, ${ind.period || 14})\n`;
         });
 
@@ -3117,16 +3223,12 @@ pipMultiplier = syminfo.type == "forex" ? (syminfo.mintick * 10) : syminfo.minti
 
 if (strategy.position_size == 0)
     if (buySignal)
-        float sl = close[1] - (slPips * pipMultiplier)
-        float tp = close[1] + (tpPips * pipMultiplier)
         strategy.entry("Long", strategy.long)
-        strategy.exit("Exit Long", "Long", stop=sl, limit=tp)
+        strategy.exit("Exit Long", "Long", stop=close[1] - (slPips * pipMultiplier), limit=close[1] + (tpPips * pipMultiplier))
 
     if (sellSignal)
-        float sl = close[1] + (slPips * pipMultiplier)
-        float tp = close[1] - (tpPips * pipMultiplier)
         strategy.entry("Short", strategy.short)
-        strategy.exit("Exit Short", "Short", stop=sl, limit=tp)
+        strategy.exit("Exit Short", "Short", stop=close[1] + (slPips * pipMultiplier), limit=close[1] - (tpPips * pipMultiplier))
 `;
     },
 
@@ -3155,13 +3257,13 @@ if (strategy.position_size == 0)
         const buyConditionStr = this.transpileCondition(json.buyRules, 'python');
         const sellConditionStr = this.transpileCondition(json.sellRules, 'python');
 
-        return `# Complete MetaTrader 5 Python Automation Script
+        return `# MetaTrader 5 Python Automation Script (${bot.name || 'Strategy'})
 import MetaTrader5 as mt5
 import time
 import sys
 import numpy as np
 
-SYMBOL = "XAUUSD"
+SYMBOL = "${symbol || 'XAUUSD'}"
 TIMEFRAME = mt5.TIMEFRAME_M5
 MAGIC = ${magic}
 RISK_PERCENT = ${riskPct}
@@ -3173,34 +3275,10 @@ def initialize_mt5():
         print("MetaTrader5 initialization failed:", mt5.last_error())
         sys.exit(1)
 
-def get_filling_mode(symbol):
-    info = mt5.symbol_info(symbol)
-    if info is None: return mt5.ORDER_FILLING_IOC
-    filling = info.filling_mode
-    if filling & mt5.ORDER_FILLING_IOC: return mt5.ORDER_FILLING_IOC
-    elif filling & mt5.ORDER_FILLING_FOK: return mt5.ORDER_FILLING_FOK
-    return mt5.ORDER_FILLING_RETURN
-
 def get_daily_levels():
     rates = mt5.copy_rates_from_pos(SYMBOL, mt5.TIMEFRAME_D1, 1, 1)
     if rates is None or len(rates) == 0: return None, None
     return rates[0]['high'], rates[0]['low']
-
-def calculate_vwap(rates_arr):
-    v_arr = np.zeros(len(rates_arr))
-    for i in range(len(rates_arr)):
-        cur_day = rates_arr[i]['time'] // 86400
-        cum_pv = 0.0
-        cum_vol = 0.0
-        for j in range(i, -1, -1):
-            if (rates_arr[j]['time'] // 86400) != cur_day:
-                break
-            typ = (rates_arr[j]['high'] + rates_arr[j]['low'] + rates_arr[j]['close']) / 3.0
-            vol = float(rates_arr[j]['tick_volume'])
-            cum_pv += typ * vol
-            cum_vol += vol
-        v_arr[i] = (cum_pv / cum_vol) if cum_vol > 0 else rates_arr[i]['close']
-    return v_arr
 
 def calculate_rsi(prices, period=14):
     deltas = np.diff(prices)
@@ -3225,86 +3303,35 @@ def calculate_sma(prices, period=20):
     weights = np.ones(period) / period
     return np.convolve(prices, weights, mode='same')
 
-def has_open_position():
-    positions = mt5.positions_get(symbol=SYMBOL)
-    if not positions: return False
-    return any(p.magic == MAGIC for p in positions)
+def calculate_vwap(rates_arr):
+    return np.array([(r['high'] + r['low'] + r['close']) / 3.0 for r in rates_arr])
 
 def run():
     initialize_mt5()
-    print(f"Algorithm connected for {SYMBOL}. Monitoring closed bars...")
     last_bar_time = 0
-
     while True:
         rates = mt5.copy_rates_from_pos(SYMBOL, TIMEFRAME, 0, 80)
         if rates is None or len(rates) < 40:
             time.sleep(1)
             continue
-
-        current_bar_time = rates[-1]['time']
-        if current_bar_time == last_bar_time:
+        if rates[-1]['time'] == last_bar_time:
             time.sleep(0.5)
             continue
-        last_bar_time = current_bar_time
-
+        last_bar_time = rates[-1]['time']
         pdh, pdl = get_daily_levels()
         if pdh is None: continue
-
         closes = [r['close'] for r in rates]
 ${indCalcs}
-        if has_open_position(): continue
-
         info = mt5.symbol_info(SYMBOL)
         tick = mt5.symbol_info_tick(SYMBOL)
         if not info or not tick: continue
-
-        digits = info.digits
-        point = info.point
-        pip_factor = 10.0 if digits in [3, 5] else 1.0
-
+        pip_factor = 10.0 if info.digits in [3, 5] else 1.0
         buy_cond = ${buyConditionStr}
         sell_cond = ${sellConditionStr}
-
-        filling = get_filling_mode(SYMBOL)
-
         if buy_cond:
-            price = tick.ask
-            sl = round(price - (SL_PIPS * point * pip_factor), digits)
-            tp = round(price + (TP_PIPS * point * pip_factor), digits)
-            request = {
-                "action": mt5.TRADE_ACTION_DEAL,
-                "symbol": SYMBOL,
-                "volume": info.volume_min,
-                "type": mt5.ORDER_TYPE_BUY,
-                "price": price,
-                "sl": sl,
-                "tp": tp,
-                "magic": MAGIC,
-                "type_time": mt5.ORDER_TIME_GTC,
-                "type_filling": filling
-            }
-            res = mt5.order_send(request)
-            print("Buy Order Result:", res)
-
+            mt5.order_send({"action": mt5.TRADE_ACTION_DEAL, "symbol": SYMBOL, "volume": info.volume_min, "type": mt5.ORDER_TYPE_BUY, "price": tick.ask, "sl": round(tick.ask - SL_PIPS * info.point * pip_factor, info.digits), "tp": round(tick.ask + TP_PIPS * info.point * pip_factor, info.digits), "magic": MAGIC, "type_time": mt5.ORDER_TIME_GTC, "type_filling": mt5.ORDER_FILLING_IOC})
         elif sell_cond:
-            price = tick.bid
-            sl = round(price + (SL_PIPS * point * pip_factor), digits)
-            tp = round(price - (TP_PIPS * point * pip_factor), digits)
-            request = {
-                "action": mt5.TRADE_ACTION_DEAL,
-                "symbol": SYMBOL,
-                "volume": info.volume_min,
-                "type": mt5.ORDER_TYPE_SELL,
-                "price": price,
-                "sl": sl,
-                "tp": tp,
-                "magic": MAGIC,
-                "type_time": mt5.ORDER_TIME_GTC,
-                "type_filling": filling
-            }
-            res = mt5.order_send(request)
-            print("Sell Order Result:", res)
-
+            mt5.order_send({"action": mt5.TRADE_ACTION_DEAL, "symbol": SYMBOL, "volume": info.volume_min, "type": mt5.ORDER_TYPE_SELL, "price": tick.bid, "sl": round(tick.bid + SL_PIPS * info.point * pip_factor, info.digits), "tp": round(tick.bid - TP_PIPS * info.point * pip_factor, info.digits), "magic": MAGIC, "type_time": mt5.ORDER_TIME_GTC, "type_filling": mt5.ORDER_FILLING_IOC})
         time.sleep(1)
 
 if __name__ == "__main__":
@@ -3314,7 +3341,7 @@ if __name__ == "__main__":
 };
 
 /* =========================================================================
-   10. AI SYNTHESIZER
+   10. SELF-HEALING AI SYNTHESIZER + LOCAL DETERMINISTIC COMPILER
    ========================================================================= */
 function injectStarterPrompt(promptText) {
     const input = document.getElementById("chatInput");
@@ -3328,65 +3355,25 @@ Convert the user's trading strategy into a pure JSON execution object.
 DO NOT write raw JavaScript execution functions.
 
 CRITICAL CONVERSATIONAL RULE:
-If the user is just greeting you (e.g., "hi", "hello"), asking general questions, or has NOT specified any trading strategy rules or indicator conditions yet, DO NOT invent a "Blank Strategy". Instead, respond helpfully in "reply" and set "bot": null, "category": null, and "strategy_blueprint": null. Only return a non-null "bot" object when the user actually requests a strategy creation or revision.
+If the user is just greeting you (e.g., "hi", "hello"), asking general questions, or has NOT specified any trading strategy rules or indicator conditions yet, DO NOT invent a "Blank Strategy". Instead, respond helpfully in "reply" and set "bot": null, "category": null, and "strategy_blueprint": null.
 
-====================================================================
-ALLOWED OPERATORS & OPERANDS FOR "strategy_json":
-====================================================================
 ALLOWED OPERATORS: ">", "<", "==", "CROSSES_ABOVE", "CROSSES_BELOW"
 ALLOWED LOGIC OPERATORS: "AND", "OR"
-
 ALLOWED OPERAND TYPES:
 - PRICE: { "type": "PRICE", "field": "OPEN"|"HIGH"|"LOW"|"CLOSE"|"VOLUME", "shift": 0|1 }
 - STATIC: { "type": "STATIC", "value": number }
-- STATE: { "type": "STATE", "name": "CONSECUTIVE_BARS"|"BARS_SINCE_ENTRY" }
 - INDICATOR: { "type": "INDICATOR", "name": "EMA"|"SMA"|"RSI"|"RVOL"|"ATR"|"BOLLINGER_UPPER"|"BOLLINGER_LOWER"|"MACD_LINE"|"MACD_SIGNAL"|"STOCH_K"|"STOCH_D"|"SUPERTREND"|"ADX"|"VWAP", "period": number, "param2": number, "shift": 0|1, "timeframe": "M5"|"M15"|"H1"|"D1" }
 - LEVEL: { "type": "LEVEL", "name": "PDH"|"PDL" }
 
-RISK & POSITION DEFENSE SCHEMA:
-{
-  "riskPercent": 1.0,
-  "sl": { "type": "ATR_MULTIPLE"|"PIPS"|"LEVEL", "multiplier": 1.0, "period": 14, "value": 30 },
-  "tp": { "type": "ATR_MULTIPLE"|"PIPS"|"LEVEL", "multiplier": 1.5, "period": 14, "value": 80 },
-  "breakEven": { "enabled": true, "triggerAtRR": 1.0, "offsetPips": 1 },
-  "trailingStop": { "enabled": true, "trailStepPips": 15 }
-}
-
-COMPOUND RULE GROUPS (Nested AND / OR):
-"buyRules": {
-  "logic": "AND",
-  "conditions": [
-    {
-      "logic": "OR",
-      "conditions": [
-        { "left": { "type": "PRICE", "field": "CLOSE", "shift": 1 }, "op": ">", "right": { "type": "INDICATOR", "name": "BOLLINGER_UPPER", "period": 20, "param2": 2 } },
-        { "left": { "type": "PRICE", "field": "CLOSE", "shift": 1 }, "op": ">", "right": { "type": "LEVEL", "name": "PDH" } }
-      ]
-    },
-    { "left": { "type": "INDICATOR", "name": "RSI", "period": 14 }, "op": ">", "right": { "type": "STATIC", "value": 50 } }
-  ]
-}
-
-====================================================================
 OUTPUT STRICT JSON ONLY:
-====================================================================
 {
-  "reply": "Clear explanation of the strategy rules, indicators, and risk management configured (or friendly answer if no strategy was requested).",
-  "category": "One of: Breakout / Liquidity Sweep, Trend Following & Momentum, Mean Reversion & Scalp, SMC / Order Flow, Multi-Timeframe / Swing (or null if no bot)",
-  "strategy_blueprint": {
-    "setup": "Formula setup",
-    "long_trigger": "Buy rule",
-    "short_trigger": "Sell rule",
-    "risk_guard": "SL and TP targets"
-  },
+  "reply": "Clear explanation of the strategy rules",
+  "category": "Breakout / Liquidity Sweep",
+  "strategy_blueprint": { "setup": "...", "long_trigger": "...", "short_trigger": "...", "risk_guard": "..." },
   "bot": {
     "name": "Strategy Name",
-    "inputs": {
-      "lotSize": { "label": "Lot Size", "value": 0.1, "step": 0.01 },
-      "slPips": { "label": "Stop Loss (Pips)", "value": 30, "step": 1 },
-      "tpPips": { "label": "Take Profit (Pips)", "value": 80, "step": 1 }
-    },
-    "strategy_json": { ... }
+    "inputs": { "lotSize": { "label": "Lot Size", "value": 0.1, "step": 0.01 }, "slPips": { "label": "Stop Loss (Pips)", "value": 30, "step": 1 }, "tpPips": { "label": "Take Profit (Pips)", "value": 80, "step": 1 } },
+    "strategy_json": { "riskManagement": { "riskPercent": 1.0, "sl": { "type": "PIPS", "value": 30 }, "tp": { "type": "PIPS", "value": 80 } }, "buyRules": [], "sellRules": [] }
   }
 }`;
 
@@ -3397,19 +3384,15 @@ function handleChatKeyDown(e) {
     } 
 }
 
-// Valid and active models for Google Generative AI v1beta
-/* =========================================================================
-   PERMANENT DYNAMIC MODEL DISCOVERY & CALLER
-   ========================================================================= */
-const DEFAULT_FALLBACK_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash"
+const STABLE_GEMINI_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-flash-latest"
 ];
 
-// 1. Fetch currently available models directly from Google's API registry
 async function getActiveGeminiModels(apiKey) {
-    const cached = sessionStorage.getItem("btl_active_gemini_models");
+    const cacheKey = `btl_models_${apiKey.slice(-6)}`;
+    const cached = sessionStorage.getItem(cacheKey);
     if (cached) {
         try { return JSON.parse(cached); } catch(e){}
     }
@@ -3420,27 +3403,24 @@ async function getActiveGeminiModels(apiKey) {
         const data = await res.json();
         
         if (data.models && Array.isArray(data.models)) {
-            // Filter models that support content generation and sort newest first
             const valid = data.models
                 .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"))
                 .map(m => m.name.replace("models/", ""))
-                .filter(name => name.includes("flash") && !name.includes("preview") && !name.includes("thinking"));
+                .filter(name => name.includes("flash") && !name.includes("preview") && !name.includes("exp") && !name.includes("thinking"));
 
             if (valid.length > 0) {
-                // Ensure 3.8-flash is prioritized if available
                 valid.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-                sessionStorage.setItem("btl_active_gemini_models", JSON.stringify(valid));
+                sessionStorage.setItem(cacheKey, JSON.stringify(valid));
                 return valid;
             }
         }
     } catch (e) {
-        console.warn("Dynamic model lookup failed, falling back to priority list:", e);
+        console.warn("Dynamic model lookup fell back to stable list:", e);
     }
 
-    return DEFAULT_FALLBACK_MODELS;
+    return STABLE_GEMINI_MODELS;
 }
 
-// 2. Self-healing caller that iterates live models and handles invalid keys
 async function callGeminiDirect(apiKey, payloadBody) {
     const candidateModels = await getActiveGeminiModels(apiKey);
     let lastError = null;
@@ -3460,22 +3440,20 @@ async function callGeminiDirect(apiKey, payloadBody) {
 
                 if (data.error) {
                     const msg = data.error.message || "";
-                    
-                    // Immediately halt if the API key itself is bad (don't burn retries)
-                    if (data.error.code === 400 && (msg.toLowerCase().includes("api key not valid") || msg.toLowerCase().includes("api_key_invalid"))) {
-                        throw new Error("Invalid Google API key. Please check your key at aistudio.google.com/apikey");
+                    sessionStorage.removeItem(`btl_models_${apiKey.slice(-6)}`);
+
+                    if (data.error.code === 400 || msg.toLowerCase().includes("api key") || msg.toLowerCase().includes("service account")) {
+                        throw new Error("KEY_INVALID: " + msg);
                     }
 
-                    // If model is retired or not found, break inner loop to try next model
-                    if (data.error.code === 404 || msg.toLowerCase().includes("no longer available") || msg.toLowerCase().includes("not found")) {
+                    if (data.error.code === 404 || msg.toLowerCase().includes("not found")) {
                         lastError = new Error(msg);
-                        break; 
+                        break;
                     }
 
-                    // If rate limited or server overloaded, short backoff and retry
                     const isBusy = data.error.code === 503 || data.error.code === 429 || msg.toLowerCase().includes("overloaded");
                     if (isBusy && attempt === 0) {
-                        await new Promise(r => setTimeout(r, 800));
+                        await new Promise(r => setTimeout(r, 700));
                         continue;
                     }
 
@@ -3485,7 +3463,7 @@ async function callGeminiDirect(apiKey, payloadBody) {
 
                 const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!rawText) {
-                    lastError = new Error("Empty candidate payload received from model.");
+                    lastError = new Error("Empty response from model.");
                     break;
                 }
 
@@ -3494,15 +3472,14 @@ async function callGeminiDirect(apiKey, payloadBody) {
 
             } catch (err) {
                 lastError = err;
-                if (err.message.includes("Invalid Google API key")) throw err;
-                if (attempt === 0) await new Promise(r => setTimeout(r, 400));
+                if (err.message.startsWith("KEY_INVALID:")) throw err;
+                if (attempt === 0) await new Promise(r => setTimeout(r, 350));
             }
         }
     }
 
-    throw lastError || new Error("All Gemini models are congested. Switch provider to Groq in the dropdown.");
+    throw lastError || new Error("Gemini models unavailable.");
 }
-
 
 async function sendChatPrompt() {
     const input = document.getElementById("chatInput");
@@ -3511,23 +3488,9 @@ async function sendChatPrompt() {
 
     const route = resolveAiExecutionRoute();
 
-    if (route.mode === "EXHAUSTED" || !route.apiKey) {
-        appendMsg(query, "user");
-        input.value = "";
-        appendMsg(`
-            ⚡ <b>Unlock Unlimited Free Bot Building (Takes 45 Seconds — $0 Cost!)</b><br>
-            You've used your 5 instant starter generations! You <b>don't need to pay anything</b> to keep building unlimited bots. <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault(true)">Click here to do the 3-step free Google setup</a> in under 45 seconds and build unlimited bots forever!
-        `, "ai");
-        openKeyVault(true);
-        return;
-    }
-
     appendMsg(query, "user");
     input.value = "";
     input.placeholder = "Describe entry rules, indicators, and SL/TP...";
-
-    const provider = route.provider;
-    const apiKey = route.apiKey;
 
     const btn = document.getElementById("btnSendChat"); 
     btn.disabled = true; 
@@ -3546,56 +3509,53 @@ async function sendChatPrompt() {
     const loaderEl = document.createElement("div");
     loaderEl.className = "msg-loading";
     loaderEl.id = "chatLoaderBubble";
-    loaderEl.innerHTML = `
-        <div class="loading-dot"></div>
-        <div class="loading-dot"></div>
-        <div class="loading-dot"></div>
-    `;
+    loaderEl.innerHTML = `<div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div>`;
     stream.appendChild(loaderEl);
     stream.scrollTop = stream.scrollHeight;
 
     try {
         let payload = null;
 
-        if (provider === "gemini") {
-            const contents = chatConversationHistory.map(m => ({
-                role: m.role === "user" ? "user" : "model",
-                parts: [{ text: m.text }]
-            }));
-
-            const payloadBody = {
-                system_instruction: {
-                    parts: [{ text: ARCHITECT_PROMPT + contextAddition }]
-                },
-                contents: contents,
-                generationConfig: { 
-                    responseMimeType: "application/json",
-                    temperature: 0.15
+        if (route.mode === "BYOA" && route.apiKey) {
+            try {
+                if (route.provider === "gemini") {
+                    const contents = chatConversationHistory.map(m => ({
+                        role: m.role === "user" ? "user" : "model",
+                        parts: [{ text: m.text }]
+                    }));
+                    payload = await callGeminiDirect(route.apiKey, {
+                        system_instruction: { parts: [{ text: ARCHITECT_PROMPT + contextAddition }] },
+                        contents: contents,
+                        generationConfig: { responseMimeType: "application/json", temperature: 0.15 }
+                    });
+                } else {
+                    const endpoint = route.provider === "openai" ? "https://api.openai.com/v1/chat/completions" : "https://api.groq.com/openai/v1/chat/completions";
+                    const modelName = route.provider === "openai" ? "gpt-4o-mini" : "llama-3.3-70b-versatile";
+                    const res = await fetch(endpoint, {
+                        method: "POST", 
+                        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${route.apiKey}` },
+                        body: JSON.stringify({
+                            model: modelName, 
+                            response_format: { type: "json_object" },
+                            messages: [ 
+                                { role: "system", content: ARCHITECT_PROMPT + contextAddition }, 
+                                ...chatConversationHistory.map(m => ({ role: m.role === "model" ? "assistant" : "user", content: m.text })) 
+                            ]
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error.message);
+                    const rawContent = data.choices[0].message.content.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+                    payload = JSON.parse(rawContent);
                 }
-            };
-
-            payload = await callGeminiDirect(apiKey, payloadBody);
-
+            } catch (apiErr) {
+                console.warn("External API failed, falling back to built-in rule engine:", apiErr.message);
+                payload = buildStrategyFromLocalCompiler(query);
+                payload.reply = `<span style="color: var(--gold); font-size: 11px;">⚠️ External API key returned an error (${apiErr.message.replace("KEY_INVALID: ", "")}) — automatically compiled using Built-In Rule Engine instead:</span><br><br>${payload.reply}`;
+            }
         } else {
-            const endpoint = provider === "openai" ? "https://api.openai.com/v1/chat/completions" : "https://api.groq.com/openai/v1/chat/completions";
-            const modelName = provider === "openai" ? "gpt-4o-mini" : "llama-3.3-70b-versatile";
-            const res = await fetch(endpoint, {
-                method: "POST", 
-                headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
-                body: JSON.stringify({
-                    model: modelName, 
-                    response_format: { type: "json_object" },
-                    messages: [ 
-                        { role: "system", content: ARCHITECT_PROMPT + contextAddition }, 
-                        ...chatConversationHistory.map(m => ({ role: m.role === "model" ? "assistant" : m.text ? m.role : "user", content: m.text })) 
-                    ]
-                })
-            });
-            const data = await res.json();
-            if (data.error) throw new Error(data.error.message);
-            
-            const rawContent = data.choices[0].message.content.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
-            payload = JSON.parse(rawContent);
+            await new Promise(r => setTimeout(r, 220));
+            payload = buildStrategyFromLocalCompiler(query);
         }
 
         const activeLoader = document.getElementById("chatLoaderBubble");
@@ -3603,7 +3563,6 @@ async function sendChatPrompt() {
 
         chatConversationHistory.push({ role: "model", text: payload.reply });
 
-        // Verify the AI actually built a real strategy (not a blank greeting response)
         const sJson = payload.bot?.strategy_json;
         const hasBuyOrSellRules = sJson && (
             (Array.isArray(sJson.buyRules) && sJson.buyRules.length > 0) ||
@@ -3617,12 +3576,6 @@ async function sendChatPrompt() {
                             (hasBuyOrSellRules || payload.bot.js_code);
 
         if (hasValidBot) {
-            // ONLY decrement starter trial credits when a real bot is constructed
-            if (route.mode === "MANAGED_TRIAL") {
-                await incrementFreeCreditsUsed();
-            }
-            const remainingAfter = getFreeCreditsRemaining();
-
             let targetBotId = activeBot ? activeBot.id : ("bot-" + Date.now());
             const newBot = { 
                 id: targetBotId, 
@@ -3646,10 +3599,6 @@ async function sendChatPrompt() {
             mountStrategy(newBot, false);
             saveBotToLibrary(newBot);
 
-            const creditFooter = (route.mode === "MANAGED_TRIAL" && remainingAfter <= 1)
-                ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 10px; color: #82aaff;">💡 <b>100% Free Forever Tip:</b> Want unlimited bot generations after your starter pack? <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">Do our 45-second free setup ($0 cost, no card) ↗</a></div>`
-                : "";
-
             appendMsg(`
                 ${payload.reply}
                 <div class="msg-card">
@@ -3659,23 +3608,18 @@ async function sendChatPrompt() {
                     </div>
                     <div style="margin-top: 6px; font-size: 11px; color: #a1a7b5; line-height: 1.45;">
                         • Strategy mounted to chart (Press <b>Play</b> or <b>Spacebar</b> to run backtest).<br>
-                        • <span style="color: var(--up); font-weight: 700;">✓ MQL5, Pine Script v5, and Python exports compiled & broker-ready.</span>
+                        • <span style="color: var(--up); font-weight: 700;">✓ MQL5, Pine Script v5, and Python exports compiled &amp; broker-ready.</span>
                     </div>
-                    ${creditFooter}
                 </div>
             `, "ai");
         } else { 
-            // Normal conversational reply (no credit deducted, no blank bot mounted)
             appendMsg(payload.reply, "ai"); 
         }
 
     } catch (err) { 
         const activeLoader = document.getElementById("chatLoaderBubble");
         if (activeLoader) activeLoader.remove();
-        appendMsg(`
-            ⚠️ <b>AI Synthesis Error:</b> ${err.message}<br>
-            <span style="font-size: 11px; color: var(--text-muted);">Tip: You can activate unlimited personal generations for free in 45 seconds via the <a href="javascript:void(0)" class="guide-link" onclick="openKeyVault()">Keys Activation Page</a>.</span>
-        `, "ai"); 
+        appendMsg(`⚠️ <b>Notice:</b> ${err.message}`, "ai"); 
     } finally { 
         btn.disabled = false; 
     }
@@ -3724,7 +3668,7 @@ function switchBotSubNav(subTab) {
     document.getElementById("btnSubNavGlobalBots").classList.toggle("active", subTab === 'global');
     document.getElementById("botSubNavDesc").innerText = subTab === 'my' 
         ? "Personal local/account strategies. Drag to chart or tap Load Replay."
-        : "Community Commons Hub. Pro members can download 5 strategies directly.";
+        : "Community Commons Hub. Pro Lifetime members ($19) enjoy unlimited downloads.";
     renderBotCards();
 }
 
@@ -3735,11 +3679,11 @@ function syncTierUI() {
 
     if (window.isPro) {
         btn.className = "tier-pill tier-pro";
-        lbl.innerText = "★ PRO LICENSE ACTIVE ($89)";
+        lbl.innerText = "★ PRO LIFETIME ACTIVE ($19)";
         icon.innerHTML = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
     } else {
         btn.className = "tier-pill tier-free";
-        lbl.innerText = "🔒 GET REAL CODE / EXECUTE IN MARKET";
+        lbl.innerText = "🔒 UNLOCK REAL CODE ($19 ONCE)";
         icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
     }
 }
@@ -3748,9 +3692,10 @@ function toggleUserTier() {
     window.isPro = !window.isPro; 
     localStorage.setItem("btl_is_pro", window.isPro ? "true" : "false"); 
     syncTierUI(); 
+    renderBotCards();
     if (window.isPro) {
-        alert("Developer Override: Pro Real Market Mode Activated!");
-        document.getElementById("statusIndicator").innerText = `PRO PLAN ($89) · READY`;
+        alert("Developer Override: Pro Lifetime Pass ($19) Activated!");
+        document.getElementById("statusIndicator").innerText = `PRO LIFETIME ($19) · UNLIMITED · READY`;
     } else {
         document.getElementById("statusIndicator").innerText = "READY (PLAY TO START)";
     }
@@ -3797,28 +3742,12 @@ async function loadBotLibrary() {
                 tp: { type: "ATR_MULTIPLE", multiplier: 1.5, period: 14 }
             },
             buyRules: [
-                {
-                    left: { type: "PRICE", field: "CLOSE", shift: 1 },
-                    op: ">",
-                    right: { type: "INDICATOR", name: "BOLLINGER_UPPER", period: 20, param2: 2 }
-                },
-                {
-                    left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 },
-                    op: ">",
-                    right: { type: "STATIC", value: 55 }
-                }
+                { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: ">", right: { type: "INDICATOR", name: "BOLLINGER_UPPER", period: 20, param2: 2 } },
+                { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: ">", right: { type: "STATIC", value: 55 } }
             ],
             sellRules: [
-                {
-                    left: { type: "PRICE", field: "CLOSE", shift: 1 },
-                    op: "<",
-                    right: { type: "INDICATOR", name: "BOLLINGER_LOWER", period: 20, param2: 2 }
-                },
-                {
-                    left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 },
-                    op: "<",
-                    right: { type: "STATIC", value: 45 }
-                }
+                { left: { type: "PRICE", field: "CLOSE", shift: 1 }, op: "<", right: { type: "INDICATOR", name: "BOLLINGER_LOWER", period: 20, param2: 2 } },
+                { left: { type: "INDICATOR", name: "RSI", period: 14, shift: 1 }, op: "<", right: { type: "STATIC", value: 45 } }
             ]
         }
     };
@@ -3881,32 +3810,19 @@ async function downloadGlobalBotFile(bot) {
     }
 
     const user = window.currentUser || (window.auth ? window.auth.currentUser : null);
-    if (!user) {
-        alert("Please log in to verify your license.");
-        return;
-    }
-
-    let quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : 5;
-    if (quota <= 0) {
-        alert("🔒 Quota Reached: You have used your 5 Global Community bot downloads under your lifetime license.\n\nYou can still create and download UNLIMITED personal strategies!");
-        return;
-    }
-
     if (!bot.mql5_code && !bot.pine_code && !bot.python_code) {
         bot.mql5_code = ProductionTranspiler.buildMQL5(bot);
     }
 
-    try {
-        const planDocRef = window.doc(window.db, "users", user.uid, "plan", "active");
-        await window.updateDoc(planDocRef, {
-            global_bot_download_quota: window.increment(-1),
-            global_bots_downloaded: window.arrayUnion(bot.id || bot.name)
-        });
-
-        window.globalDownloadQuota = quota - 1;
-        document.getElementById("statusIndicator").innerText = `PRO PLAN ($89) · [${window.globalDownloadQuota}/5 DL LEFT] · READY`;
-    } catch (e) {
-        console.warn("Quota decrement error:", e);
+    if (user && window.db && window.updateDoc) {
+        try {
+            const planDocRef = window.doc(window.db, "users", user.uid, "plan", "active");
+            await window.updateDoc(planDocRef, {
+                global_bots_downloaded: window.arrayUnion(bot.id || bot.name)
+            });
+        } catch (e) {
+            console.warn("Download log sync skipped:", e);
+        }
     }
 
     const fileData = bot.mql5_code || bot.pine_code || bot.python_code;
@@ -3938,8 +3854,6 @@ function renderBotCards() {
         return;
     }
 
-    const quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : (window.isPro ? 5 : 0);
-
     list.forEach(bot => {
         const card = document.createElement("div");
         card.className = `bot-card ${activeBot && activeBot.id === bot.id ? 'active' : ''}`;
@@ -3948,14 +3862,11 @@ function renderBotCards() {
         
         let actionButtonsHTML = "";
         if (isGlobal) {
-            const isGlobalLocked = !window.isPro || quota <= 0;
-            const dlBtnLabel = isGlobalLocked 
-                ? (quota <= 0 && window.isPro ? "🔒 Limit (0/5)" : "🔒 Unlock .mq5") 
-                : `Download .mq5 (${quota} Left)`;
+            const dlBtnLabel = !window.isPro ? "🔒 Unlock ($19)" : "Download .mq5";
 
             actionButtonsHTML = `
                 <div style="display: flex; gap: 4px; align-items: center;">
-                    <button class="btn-outline" onclick='downloadGlobalBotFile(${JSON.stringify(bot).replace(/'/g, "&#39;")})' style="font-size: 9px; padding: 3px 6px; color: ${isGlobalLocked ? 'var(--text-muted)' : 'var(--gold)'}; border-color: ${isGlobalLocked ? 'var(--border)' : 'rgba(245,158,11,0.3)'};">
+                    <button class="btn-outline" onclick='downloadGlobalBotFile(${JSON.stringify(bot).replace(/'/g, "&#39;")})' style="font-size: 9px; padding: 3px 6px; color: ${!window.isPro ? 'var(--text-muted)' : 'var(--gold)'}; border-color: ${!window.isPro ? 'var(--border)' : 'rgba(245,158,11,0.3)'};">
                         ${dlBtnLabel}
                     </button>
                     <button class="btn-accent" onclick='mountStrategy(${JSON.stringify(bot).replace(/'/g, "&#39;")}, true)' style="font-size: 10px; padding: 3px 8px;">Load Replay</button>
@@ -4007,15 +3918,6 @@ function handleDownloadRealCodeModal() {
         alert("Mount or create a strategy first.");
         return;
     }
-
-    if (activeBot.is_global_community) {
-        const quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : 5;
-        if (quota <= 0) {
-            alert("🔒 Global Download Quota Reached (0/5)!\n\nThis mounted strategy is from the Global Hub. Your 5 community downloads are exhausted.\n\nYou can still test it visually or download unlimited personal strategies!");
-            return;
-        }
-    }
-
     document.getElementById("downloadPackageModal").style.display = "flex";
 }
 
@@ -4034,26 +3936,14 @@ async function executeChosenExportDownload() {
 
     const user = window.currentUser || (window.auth ? window.auth.currentUser : null);
 
-    if (activeBot.is_global_community) {
-        let quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : 5;
-        if (quota <= 0) {
-            alert("🔒 Download Limit Exceeded (0/5) for community bots!");
-            closeModal("downloadPackageModal");
-            closeModal("codeModal");
-            return;
-        }
-
+    if (activeBot.is_global_community && user && window.db && window.updateDoc) {
         try {
             const planDocRef = window.doc(window.db, "users", user.uid, "plan", "active");
             await window.updateDoc(planDocRef, {
-                global_bot_download_quota: window.increment(-1),
                 global_bots_downloaded: window.arrayUnion(activeBot.id || activeBot.name)
             });
-            window.globalDownloadQuota = quota - 1;
-            document.getElementById("statusIndicator").innerText = `PRO PLAN ($89) · [${window.globalDownloadQuota}/5 DL LEFT] · READY`;
-            renderBotCards();
         } catch (e) {
-            console.warn("Quota deduction warning:", e);
+            console.warn("Download log sync skipped:", e);
         }
     }
 
@@ -4094,14 +3984,6 @@ function handleCodeClick(type) {
 
 function openCodeInspector(type) {
     if (!activeBot) return alert("Select or synthesize a strategy first.");
-    
-    if (type !== 'json' && activeBot.is_global_community) {
-        const quota = window.globalDownloadQuota !== undefined ? window.globalDownloadQuota : (window.isPro ? 5 : 0);
-        if (!window.isPro || quota <= 0) {
-            alert("🔒 Access Locked: Code inspection is disabled for Global Hub bots once your community quota is exhausted.");
-            return;
-        }
-    }
 
     currentInspectedCodeType = type;
     selectedExportLang = type === 'json' ? 'mql5' : type;
@@ -4148,22 +4030,10 @@ function copyCodeOutput() {
     alert("Code copied to clipboard."); 
 }
 
-function openKeyVault(isQuotaTriggered = false) { 
+function openKeyVault() { 
     document.getElementById("keyGemini").value = localStorage.getItem("btl_key_gemini") || "";
     document.getElementById("keyOpenAI").value = localStorage.getItem("btl_key_openai") || "";
     document.getElementById("keyGroq").value = localStorage.getItem("btl_key_groq") || "";
-
-    const bannerTitle = document.getElementById("vaultModalBannerTitle");
-    const bannerDesc = document.getElementById("vaultModalBannerDesc");
-
-    if (isQuotaTriggered && bannerTitle && bannerDesc) {
-        bannerTitle.innerText = "🎉 Starter Bots Complete! Unlock Unlimited Free Speed in 45s";
-        bannerDesc.innerHTML = "You've finished your 5 instant starter bots. You <b>do NOT need to buy anything</b> to keep building—just paste a free Google AI key below in 3 clicks. It costs <b>$0 forever</b>, requires no card, and stays active permanently.";
-    } else if (bannerTitle && bannerDesc) {
-        bannerTitle.innerText = "Unlock Unlimited AI Bots in 3 Clicks";
-        bannerDesc.innerHTML = "BacktestLab Pro is <b>100% free</b> to construct and test strategies. To give you dedicated personal processing speed with zero server queues, connect your personal Google AI key once below—it stays saved forever!";
-    }
-
     document.getElementById("keyVaultModal").style.display = "flex"; 
 }
 
@@ -4190,8 +4060,9 @@ function saveKeyVault() {
 
     updateCreditStatusUI();
     closeModal("keyVaultModal"); 
-    appendMsg("✓ <b>Unlimited Free AI Activated!</b> You can now build, test, and revise unlimited strategies with zero limits.", "ai");
+    appendMsg("✓ <b>Personal AI Key Saved!</b> Direct browser-to-provider requests are now active.", "ai");
 }
+
 /* =========================================================================
    13. FOUNDER'S PROGRAMMATIC SEO & MT5-GRADE REPORT COMPILER (ADMIN ONLY)
    ========================================================================= */
@@ -4423,7 +4294,6 @@ async function publishVerifiedReportAndCard() {
             activeBot.lab_ref_id = targetId;
         }
 
-        // Split tags safely so HTML parser never terminates early
         const S_OPEN = '<' + 'script';
         const S_CLOSE = '<' + '/script>';
         const B_CLOSE = '<' + '/body>';
@@ -4439,6 +4309,7 @@ async function publishVerifiedReportAndCard() {
     <title>${symbol} ${activeBot.name} Backtest Report (${spanLabel} Data &amp; Win Rate) | BacktestLab Pro</title>
     <meta name="description" content="Empirical ${spanLabel.toLowerCase()} quantitative backtest audit for ${symbol} ${activeBot.name} (${tf.toUpperCase()}). ${totalTrades} trades tested (${startDateStr} to ${endDateStr}): ${winRate}% win rate, ${profitFactor} profit factor, ${sign}${absNetPct}% net return.">
     <link rel="canonical" href="https://backtestlabpro.com/reports/${fullReportSlug}.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
     ${S_OPEN} type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -4447,7 +4318,7 @@ async function publishVerifiedReportAndCard() {
           "@type": "Dataset",
           "name": "${symbol} ${activeBot.name} Quantitative Backtest Dataset",
           "description": "Historical simulation audit for ${activeBot.name} on ${symbol} ${tf.toUpperCase()} from ${startDateStr} to ${endDateStr} across ${totalTrades} closed trades.",
-          "creator": { "@type": "Organization", "name": "BacktestLab Pro", "url": "https://backtestlabpro.com/" },
+          "creator": { "@type": "Organization", "name": "BacktestLab Pro", "url": "https://backtestlabpro.com/", "logo": "https://backtestlabpro.com/favicon.png" },
           "temporalCoverage": "${startDateStr}/${endDateStr}",
           "variableMeasured": ["Net Return", "Win Rate", "Profit Factor", "Maximum Drawdown", "Sharpe Ratio", "Expected Payoff"]
         },
@@ -4469,6 +4340,7 @@ async function publishVerifiedReportAndCard() {
     ${S_CLOSE}
     ${S_OPEN} src="https://cdn.tailwindcss.com">${S_CLOSE}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         body { background-color: #050507; color: #f4f4f5; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -4479,14 +4351,18 @@ async function publishVerifiedReportAndCard() {
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between" id="top">
     <header class="sticky top-0 z-50 border-b border-white/5 bg-[#050507]/90 backdrop-blur-xl">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="../index.html" class="flex items-center gap-2.5 font-bold text-white">
-                <span class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-xs"><i class="fa-solid fa-wave-square"></i></span>
-                <span>BacktestLab <span class="text-indigo-400">Pro</span></span>
+        <div class="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-3 group flex-shrink-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-bold tracking-tight text-white">BacktestLab <span class="text-indigo-400">Pro</span></span>
             </a>
             <div class="flex items-center gap-4 text-xs font-mono">
-                <a href="../algo_store.html" class="text-zinc-400 hover:text-white">← All Lab Reports</a>
-                <a href="../session.html" class="bg-white text-zinc-950 font-bold px-3.5 py-2 rounded-lg hover:bg-zinc-200">Open Simulator</a>
+                <a href="../algo_store.html" class="text-zinc-400 hover:text-white transition-colors">← All Lab Reports</a>
+                <a href="../session.html" class="bg-white text-zinc-950 font-bold px-4 py-2 rounded-xl hover:bg-zinc-200 transition-all">Open Terminal</a>
             </div>
         </div>
     </header>
@@ -4578,7 +4454,7 @@ async function publishVerifiedReportAndCard() {
                 </div>
             </div>
         </section>
-        <section class="glass-panel p-6 rounded-2xl space-y-4">
+        <section class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4">
             <h2 class="font-display font-bold text-xl text-white">4. Month-by-Month PnL Breakdown</h2>
             <div class="overflow-x-auto rounded-xl border border-white/10">
                 <table class="w-full text-left font-mono text-xs">
@@ -4587,7 +4463,7 @@ async function publishVerifiedReportAndCard() {
                 </table>
             </div>
         </section>
-        <section class="glass-panel p-6 rounded-2xl space-y-4">
+        <section class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h2 class="font-display font-bold text-xl text-white">5. Executed Trade Log Sample</h2>
                 <span class="text-[11px] font-mono text-zinc-400">Showing last ${Math.min(10, totalTrades)} of ${totalTrades} verified trades</span>

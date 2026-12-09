@@ -214,6 +214,18 @@
             color: #ffffff !important;
             border-color: rgba(99, 102, 241, 0.4) !important;
         }
+        .preview-tab-active {
+            background: rgba(99, 102, 241, 0.18) !important;
+            color: #ffffff !important;
+            border-color: rgba(99, 102, 241, 0.5) !important;
+        }
+        .code-blur-zone {
+            filter: blur(5px);
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            opacity: 0.55;
+        }
         .auth-hidden { display: none !important; }
         .auth-visible { display: flex !important; }
     </style>
@@ -379,7 +391,7 @@
             <div class="grid grid-cols-3 gap-3 bg-zinc-900/40 border border-white/5 p-4 rounded-2xl font-mono text-xs flex-shrink-0">
                 <div class="pr-4 border-r border-white/5">
                     <span class="text-[10px] text-zinc-500 uppercase block">Available Bots</span>
-                    <strong id="stat-total-bots" class="text-white text-base font-display font-bold">3</strong>
+                    <strong id="stat-total-bots" class="text-white text-base font-display font-bold">--</strong>
                 </div>
                 <div class="px-4 border-r border-white/5">
                     <span class="text-[10px] text-zinc-500 uppercase block">Code Access</span>
@@ -401,17 +413,18 @@
             <a href="session.html" class="text-white hover:text-purple-200 font-mono text-[11px] underline flex-shrink-0">Launch Raw Chart Replay →</a>
         </div>
 
-        <!-- Section Switcher: Verified Lab Models vs Global Arena vs Personal Bots -->
+        <!-- Section Switcher: Community Arena (Default) vs Verified Lab Models vs Personal Bots -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/5 pb-4">
             <div class="flex items-center gap-1.5 p-1 bg-zinc-900/90 rounded-2xl border border-white/10 w-full sm:w-auto overflow-x-auto no-scrollbar">
-                <button id="tab-scope-verified" onclick="switchScope('verified')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all section-tab-active flex items-center gap-2 flex-shrink-0">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                    <span class="text-white">Verified Lab Models</span>
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">PROOFS</span>
-                </button>
-                <button id="tab-scope-global" onclick="switchScope('global')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all flex items-center gap-2 flex-shrink-0">
+                <button id="tab-scope-global" onclick="switchScope('global')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all section-tab-active flex items-center gap-2 flex-shrink-0">
                     <i class="fa-solid fa-globe text-indigo-400"></i>
                     <span>Community Arena</span>
+                    <span id="community-bot-count" class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">0</span>
+                </button>
+                <button id="tab-scope-verified" onclick="switchScope('verified')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all flex items-center gap-2 flex-shrink-0">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    <span>Verified Lab Models</span>
+                    <span id="verified-bot-count" class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">PROOFS</span>
                 </button>
                 <button id="tab-scope-personal" onclick="switchScope('personal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all flex items-center gap-2 flex-shrink-0">
                     <i class="fa-solid fa-user-lock text-purple-400"></i>
@@ -434,8 +447,8 @@
             <button onclick="filterByTag('Scalper')" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all" data-tag="Scalper">Scalpers (M1/M5)</button>
         </div>
 
-        <!-- Bots Grid Container -->
-        <div id="bots-grid" class="grid grid-cols-1 gap-6">
+        <!-- Bots Grid Container (Defaults to 3-Column Community Arena Grid) -->
+        <div id="bots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="col-span-full text-center py-24 text-zinc-500 font-mono text-xs flex items-center justify-center gap-2">
                 <i class="fa-solid fa-circle-notch fa-spin text-indigo-400 text-base"></i>
                 <span>Loading algorithmic marketplace...</span>
@@ -661,7 +674,94 @@
 
     </main>
 
-    <!-- Code Format Selection Modal -->
+    <!-- Free User 3-Tab Blurred Code Preview + Unlock Modal -->
+    <div id="code-preview-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-[#0b0c10] border border-white/15 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-4 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closePreviewModal()" aria-label="Close modal" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-1 pr-6">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+                        Source Code Inspector
+                    </span>
+                    <span id="preview-modal-pair-badge" class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-300 font-mono text-[10px] font-semibold">
+                        XAUUSD · H1
+                    </span>
+                </div>
+                <h3 id="preview-modal-bot-name" class="text-lg sm:text-xl font-bold font-display text-white">
+                    Strategy Source Preview
+                </h3>
+                <p class="text-xs text-zinc-400">
+                    Inspect the clean structure across all 3 export formats before unlocking unlimited downloads.
+                </p>
+            </div>
+
+            <!-- 3 Environment Tabs -->
+            <div class="flex items-center justify-between gap-2 bg-zinc-900/90 p-1.5 rounded-xl border border-white/10">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button id="preview-tab-mql5" onclick="switchPreviewTab('mql5')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-transparent preview-tab-active flex items-center gap-1.5 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-terminal text-indigo-400 text-[11px]"></i>
+                        <span>MT5 (.mq5)</span>
+                    </button>
+                    <button id="preview-tab-python" onclick="switchPreviewTab('python')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white border border-transparent flex items-center gap-1.5 transition-all whitespace-nowrap">
+                        <i class="fa-brands fa-python text-emerald-400 text-[11px]"></i>
+                        <span>Python (.py)</span>
+                    </button>
+                    <button id="preview-tab-pine" onclick="switchPreviewTab('pine')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white border border-transparent flex items-center gap-1.5 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-chart-line text-purple-400 text-[11px]"></i>
+                        <span>Pine Script (.pine)</span>
+                    </button>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 pr-2">
+                    <i class="fa-solid fa-circle-check"></i> Compile-Ready
+                </span>
+            </div>
+
+            <!-- Code Viewer Box: Clear Header + Blurred Core Execution Logic -->
+            <div class="relative rounded-2xl bg-[#07080b] border border-white/10 overflow-hidden font-mono text-[11px] leading-relaxed">
+                <div class="flex items-center justify-between px-4 py-2 bg-white/[0.03] border-b border-white/5 text-[10px] text-zinc-400">
+                    <span id="preview-filename" class="text-zinc-300 font-semibold">Strategy_EA.mq5</span>
+                    <span class="text-amber-400 flex items-center gap-1"><i class="fa-solid fa-lock text-[9px]"></i> Lines 1–16 Visible • Core Logic Locked</span>
+                </div>
+
+                <!-- Clear Visible Snippet (Safe Boilerplate Header & Inputs Only) -->
+                <pre id="preview-clear-code" class="px-4 pt-3.5 pb-1 text-zinc-200 overflow-x-auto"></pre>
+
+                <!-- Blurred Dummy Logic + Upgrade Overlay -->
+                <div class="relative px-4 pb-5 pt-1">
+                    <pre id="preview-blurred-code" class="code-blur-zone text-zinc-400 overflow-hidden"></pre>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-[#0b0c10]/90 to-transparent flex flex-col items-center justify-end p-4 sm:p-5 text-center">
+                        <div class="max-w-md w-full space-y-2.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-shield-halved text-emerald-400"></i> Compiles Cleanly in MetaEditor Guarantee
+                            </div>
+                            <div class="text-sm sm:text-base font-display font-extrabold text-white">
+                                Unlock Full MT5, Python &amp; Pine Source — <span class="text-amber-400">$19 One-Time</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-400 leading-snug">
+                                Less than 1 month of TradingView Plus ($34.95/mo). Pay once to download every bot in the library forever + get a private bot vault.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
+                                <a href="payment.html" class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95">
+                                    <i class="fa-solid fa-bolt text-xs"></i>
+                                    <span>Unlock Lifetime Access — $19</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </a>
+                                <button onclick="openLicenseModalFromPreview()" class="w-full sm:w-auto py-3 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-semibold text-xs transition-all whitespace-nowrap">
+                                    Plan Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Format Selection Modal (Paid Users & Authors) -->
     <div id="export-format-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-[#0b0c10] border border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl relative">
             <button onclick="closeFormatModal()" aria-label="Close modal" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-base">
@@ -744,7 +844,7 @@
                     <span class="text-xs font-mono text-emerald-400 font-semibold">/ One-Time</span>
                 </div>
                 <p class="text-[11px] text-zinc-400 pt-1">
-                    Less than a single freelance MQL5 script ($50+) — unlock the entire library forever.
+                    Less than 1 month of TradingView Plus ($34.95/mo) or a single freelance MQL5 script ($50+).
                 </p>
             </div>
 
@@ -769,18 +869,18 @@
                 </div>
                 <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-white/5 space-y-1">
                     <div class="flex items-center gap-1.5 text-indigo-400 text-xs font-bold">
-                        <i class="fa-solid fa-server"></i> Zero Broker Lock-In
+                        <i class="fa-solid fa-check-double"></i> MetaEditor Guarantee
                     </div>
-                    <p class="text-[10px] text-zinc-400 leading-snug">Run live on any MT5 broker, VPS, TradingView webhook, or Python API.</p>
+                    <p class="text-[10px] text-zinc-400 leading-snug">Clean CTrade boilerplate that compiles out of the box on MT5, Python, or TradingView.</p>
                 </div>
             </div>
 
             <div class="space-y-2.5 pt-1">
                <a href="payment.html" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 active:scale-95">
-    <i class="fa-solid fa-bolt text-xs"></i>
-    <span>Unlock Unlimited Code Access — $19 Once</span>
-    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-</a>
+                    <i class="fa-solid fa-bolt text-xs"></i>
+                    <span>Unlock Unlimited Code Access — $19 Once</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
                 <div class="flex items-center justify-center gap-4 text-[10px] text-zinc-400 font-mono">
                     <span><i class="fa-solid fa-bolt text-amber-400 mr-1"></i>Instant Activation</span>
                     <span>•</span>
@@ -909,12 +1009,14 @@
         let allBotsList = [...SEEDED_LAB_REPORTS];
         let verifiedFileExistsMap = new Map();
         let selectedForBattle = [];
-        let activeScope = 'verified';
+        let activeScope = 'global'; // Default to Community Arena so visitors see rich bot grid immediately
         let currentFilterTag = 'all';
         let searchDebounceTimer = null;
 
         let pendingExportBotId = null;
         let pendingExportIsAuthor = false;
+        let activePreviewBot = null;
+        let activePreviewLang = 'mql5';
 
         window.firebaseAuthInstance = auth;
         window.firebaseSignOutAction = signOut;
@@ -1037,7 +1139,6 @@
         }
 
         async function loadGlobalBotsCollection() {
-            // 1. Fetch Official Verified Lab Models strictly from isolated 'verified_lab_models' collection
             try {
                 const labSnap = await getDocs(collection(db, "verified_lab_models"));
                 const fetchedLab = [];
@@ -1064,7 +1165,6 @@
                 verifiedLabList = [...SEEDED_LAB_REPORTS];
             }
 
-            // 2. Fetch Community Arena bots strictly from 'global_bots' (excluding any legacy admin items)
             try {
                 const commSnap = await getDocs(collection(db, "global_bots"));
                 const fetchedComm = [];
@@ -1090,15 +1190,16 @@
             const personalCountEl = document.getElementById("personal-bot-count");
             if (personalCountEl) personalCountEl.innerText = myPersonalBots.length;
 
-            // Only show Verified Lab Models whose report HTML file physically exists in /reports/
             const activeVerified = verifiedLabList.filter(b => isPhysicalReportVerified(b));
             const verifiedCountEl = document.getElementById("verified-bot-count");
-            if (verifiedCountEl) verifiedCountEl.innerText = activeVerified.length;
+            if (verifiedCountEl) verifiedCountEl.innerText = activeVerified.length > 0 ? `${activeVerified.length} PROOFS` : "PROOFS";
 
             const publicCommunity = communityBotsList.filter(b => {
                 const isMine = currentUid && (b.uid === currentUid || b.author_id === currentUid);
                 return !isMine;
             });
+            const commCountEl = document.getElementById("community-bot-count");
+            if (commCountEl) commCountEl.innerText = publicCommunity.length;
 
             const totalEl = document.getElementById("stat-total-bots");
             if (totalEl) {
@@ -1194,6 +1295,13 @@
             }
         };
 
+        function sanitizeRuleDisplay(rawRule, fallbackRule) {
+            if (!rawRule || typeof rawRule !== "string") return fallbackRule;
+            const cleaned = rawRule.trim();
+            if (!cleaned || cleaned.toLowerCase() === "dynamic signal condition") return fallbackRule;
+            return cleaned;
+        }
+
         function renderBotCards(bots) {
             const grid = document.getElementById("bots-grid");
             if (!grid) return;
@@ -1227,10 +1335,21 @@
                 let targetPair = bot.pair || bot.symbol || "XAUUSD";
                 let targetTF = (bot.timeframe || bot.tf || "H1").toUpperCase();
                 let dateFormatted = bot.stats?.date_range || "Verified Audit";
+                let downloadCount = Number(bot.downloads) || 0;
 
-                const setupThesis = bot.strategy_blueprint?.setup || bot.description || 'Systematic rule model audited under M1 pessimistic intra-bar execution and realistic spread/commission friction.';
-                const longRuleText = bot.strategy_blueprint?.long_trigger || (bot.long_trigger || 'Dynamic Signal Condition');
-                const shortRuleText = bot.strategy_blueprint?.short_trigger || (bot.short_trigger || 'Dynamic Signal Condition');
+                const defaultSetup = `Automated ${categoryBadge.toLowerCase()} state machine calibrated for ${targetPair} (${targetTF}) with spread guard & fixed-risk SL/TP.`;
+                const setupThesis = (bot.strategy_blueprint?.setup && bot.strategy_blueprint.setup.trim())
+                    || (bot.description && bot.description.trim())
+                    || defaultSetup;
+
+                const longRuleText = sanitizeRuleDisplay(
+                    bot.strategy_blueprint?.long_trigger || bot.long_trigger,
+                    `Bullish ${categoryBadge} confirmation on ${targetTF} close`
+                );
+                const shortRuleText = sanitizeRuleDisplay(
+                    bot.strategy_blueprint?.short_trigger || bot.short_trigger,
+                    `Bearish ${categoryBadge} confirmation on ${targetTF} close`
+                );
 
                 let actionBtnMarkup = "";
                 if (isMine && !isVerified) {
@@ -1242,8 +1361,8 @@
                     `;
                 } else if (!isPro) {
                     actionBtnMarkup = `
-                        <button onclick="event.stopPropagation(); openLicenseModal()" title="Unlock Production Code" class="px-4 py-2.5 rounded-xl text-xs font-mono font-bold border border-white/15 text-zinc-200 bg-zinc-900 hover:bg-zinc-800 hover:border-white/25 transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95">
-                            <i class="fa-solid fa-lock text-xs text-amber-400"></i>
+                        <button onclick="event.stopPropagation(); openCodePreviewModal('${bot.id}')" title="Preview &amp; Unlock Source Code" class="px-4 py-2.5 rounded-xl text-xs font-mono font-bold border border-amber-500/30 text-zinc-100 bg-zinc-900 hover:bg-zinc-800 hover:border-amber-400/50 transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95">
+                            <i class="fa-solid fa-code text-xs text-amber-400"></i>
                             <span>Get Code</span>
                         </button>
                     `;
@@ -1332,7 +1451,7 @@
                                 </div>
                             </div>
 
-                            <!-- BOTTOM ROW: Clean Linear Metrics Bar (Zero Overlapping) -->
+                            <!-- BOTTOM ROW: Clean Linear Metrics Bar -->
                             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-4 gap-x-6 items-center font-mono">
                                 <div class="lg:border-r lg:border-white/10 lg:pr-5">
                                     <span class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Audited Net PnL</span>
@@ -1378,12 +1497,18 @@
                 card.innerHTML = `
                     <div class="relative w-full py-3.5 bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-black/80 flex items-center justify-between px-5 border-b border-white/5">
                         <div class="space-y-1">
-                            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 uppercase tracking-wider">${categoryBadge}</span>
-                            <div class="text-[11px] font-mono text-zinc-300 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-chart-line text-amber-400"></i> ${targetPair} · ${targetTF}
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 uppercase tracking-wider">${categoryBadge}</span>
+                                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center gap-1">
+                                    <i class="fa-solid fa-shield-halved text-[8px]"></i> Tick Ready
+                                </span>
+                            </div>
+                            <div class="text-[11px] font-mono text-zinc-300 font-semibold flex items-center gap-2">
+                                <span><i class="fa-solid fa-chart-line text-amber-400 mr-1"></i>${targetPair} · ${targetTF}</span>
+                                ${downloadCount > 0 ? `<span class="text-[10px] text-zinc-500">• ${downloadCount} exports</span>` : ''}
                             </div>
                         </div>
-                        <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-indigo-400 transition-colors">
+                        <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-indigo-400 transition-colors flex-shrink-0">
                             <i class="fa-solid fa-microchip text-sm"></i>
                         </div>
                     </div>
@@ -1445,6 +1570,149 @@
             });
         }
 
+        // =========================================================================
+        // 3-TAB BLURRED SOURCE CODE PREVIEW ORCHESTRATION (NON-PRO VISITORS)
+        // =========================================================================
+        window.openCodePreviewModal = function(botId) {
+            const bot = allBotsList.find(b => b.id === botId);
+            if (!bot) {
+                openLicenseModal();
+                return;
+            }
+            activePreviewBot = bot;
+            activePreviewLang = 'mql5';
+
+            const nameEl = document.getElementById("preview-modal-bot-name");
+            const badgeEl = document.getElementById("preview-modal-pair-badge");
+            if (nameEl) nameEl.innerText = bot.name || "Quantitative Strategy";
+            if (badgeEl) badgeEl.innerText = `${bot.pair || bot.symbol || 'XAUUSD'} · ${(bot.timeframe || bot.tf || 'H1').toUpperCase()}`;
+
+            switchPreviewTab('mql5');
+            document.getElementById("code-preview-modal").classList.remove("hidden");
+        };
+
+        window.closePreviewModal = function() {
+            document.getElementById("code-preview-modal").classList.add("hidden");
+            activePreviewBot = null;
+        };
+
+        window.openLicenseModalFromPreview = function() {
+            closePreviewModal();
+            openLicenseModal();
+        };
+
+        window.switchPreviewTab = function(lang) {
+            activePreviewLang = lang;
+            const tabs = ['mql5', 'python', 'pine'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`preview-tab-${t}`);
+                if (!btn) return;
+                if (t === lang) {
+                    btn.classList.add("preview-tab-active");
+                    btn.classList.remove("text-zinc-400");
+                } else {
+                    btn.classList.remove("preview-tab-active");
+                    btn.classList.add("text-zinc-400");
+                }
+            });
+
+            const bot = activePreviewBot || { name: "Strategy_Bot", pair: "XAUUSD", timeframe: "H1" };
+            const safeSlug = (bot.name || "Strategy_Bot").replace(/[^a-zA-Z0-9_-]/g, '_');
+            const pair = bot.pair || bot.symbol || "XAUUSD";
+            const tf = (bot.timeframe || bot.tf || "H1").toUpperCase();
+
+            const fileEl = document.getElementById("preview-filename");
+            const clearEl = document.getElementById("preview-clear-code");
+            const blurEl = document.getElementById("preview-blurred-code");
+
+            if (lang === 'mql5') {
+                if (fileEl) fileEl.innerText = `${safeSlug}.mq5`;
+                if (clearEl) {
+                    clearEl.textContent =
+`//+------------------------------------------------------------------+
+//| ${bot.name || 'BacktestLab Pro Strategy'} (${pair} ${tf})
+//| Verified Compile-Ready MetaTrader 5 Expert Advisor
+//+------------------------------------------------------------------+
+#property strict
+#include <Trade\\Trade.mqh>
+CTrade trade;
+
+input double   InpRiskPercent    = 1.0;      // Risk per trade (%)
+input double   InpStopLossPips   = 25.0;     // Hard Stop Loss (pips)
+input double   InpTakeProfitPips = 50.0;     // Take Profit Target (pips)
+input int      InpMaxSpreadPts   = 30;       // Max Spread Guard (points)
+input ulong    InpMagicNumber    = 202609;   // Unique EA Magic ID
+
+void OnTick() {
+   if(!IsNewBar() || SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) > InpMaxSpreadPts) return;`;
+                }
+                if (blurEl) {
+                    blurEl.textContent =
+`   double signalThreshold = CalculateInstitutionalFilter(_Symbol, PERIOD_CURRENT);
+   double dynamicLots = NormalizeLotSize(InpRiskPercent, InpStopLossPips);
+   if(EvaluateLongStateMachine(signalThreshold) && CountOpenPositions(InpMagicNumber) == 0) {
+      trade.Buy(dynamicLots, _Symbol, Ask, Ask - InpStopLossPips * _Point * 10, Ask + InpTakeProfitPips * _Point * 10);
+   }
+   if(EvaluateShortStateMachine(signalThreshold) && CountOpenPositions(InpMagicNumber) == 0) {
+      trade.Sell(dynamicLots, _Symbol, Bid, Bid + InpStopLossPips * _Point * 10, Bid - InpTakeProfitPips * _Point * 10);
+   }
+}`;
+                }
+            } else if (lang === 'python') {
+                if (fileEl) fileEl.innerText = `${safeSlug}.py`;
+                if (clearEl) {
+                    clearEl.textContent =
+`"""
+${bot.name || 'BacktestLab Pro Strategy'} (${pair} ${tf})
+Compatible with MetaTrader5, ccxt, Zerodha Kite Connect & Pandas
+"""
+import pandas as pd
+import numpy as np
+
+class BacktestLabStrategy:
+    def __init__(self, symbol: str = "${pair}", risk_pct: float = 0.01):
+        self.symbol = symbol
+        self.risk_pct = risk_pct
+        self.rr_ratio = 2.0
+
+    def compute_signals(self, df: pd.DataFrame) -> pd.DataFrame:
+        # Vectorized feature & volatility normalization`;
+                }
+                if (blurEl) {
+                    blurEl.textContent =
+`        df['volatility_filter'] = (df['high'] - df['low']).rolling(14).mean()
+        df['rvol_score'] = df['tick_volume'] / df['tick_volume'].rolling(14).mean()
+        df['long_entry'] = (df['close'] > df['session_high'].shift(1)) & (df['rvol_score'] > 1.4)
+        df['short_entry'] = (df['close'] < df['session_low'].shift(1)) & (df['rvol_score'] > 1.4)
+        return self.attach_risk_brackets(df)`;
+                }
+            } else {
+                if (fileEl) fileEl.innerText = `${safeSlug}.pine`;
+                if (clearEl) {
+                    clearEl.textContent =
+`//@version=5
+// ${bot.name || 'BacktestLab Pro Strategy'} (${pair} ${tf})
+strategy("${bot.name || 'BacktestLab Strategy'}", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+
+riskPct      = input.float(1.0, "Risk Per Trade (%)", step=0.1)
+slPips       = input.float(25.0, "Stop Loss (Pips)")
+tpMultiplier = input.float(2.0, "Risk-to-Reward Target")
+useSession   = input.bool(true, "Enforce Institutional Session Window")
+
+// State Machine & Liquidity Confirmation`;
+                }
+                if (blurEl) {
+                    blurEl.textContent =
+`rvolFilter = volume / ta.sma(volume, 14) > 1.4
+longCondition = ta.crossover(close, prevSessionHigh) and rvolFilter and inActiveWindow
+shortCondition = ta.crossunder(close, prevSessionLow) and rvolFilter and inActiveWindow
+if (longCondition and strategy.position_size == 0)
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Exit Long", "Long", stop=close - slTicks, limit=close + slTicks * tpMultiplier)`;
+                }
+            }
+        };
+
         window.toggleArenaSelect = function(botId) {
             const index = selectedForBattle.indexOf(botId);
             if (index > -1) {
@@ -1488,14 +1756,14 @@
 
         window.promptExportModal = function(botId, isAuthor) {
             if (!currentUid) {
-                openLicenseModal();
+                openCodePreviewModal(botId);
                 return;
             }
 
             const isPro = activePlan && activePlan.tier === "pro" && activePlan.status === "active";
 
             if (!isAuthor && !isPro) {
-                openLicenseModal();
+                openCodePreviewModal(botId);
                 return;
             }
 

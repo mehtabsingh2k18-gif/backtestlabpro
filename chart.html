@@ -168,9 +168,9 @@
             padding: 0 16px; 
             border-bottom: 1px solid #1e222d; 
             gap: 10px; 
-            z-index: 40;
+            z-index: 200;
             overflow-x: auto;
-            overflow-y: visible;
+            overflow-y: hidden;
             scrollbar-width: none;
             -webkit-overflow-scrolling: touch;
             flex-shrink: 0;
@@ -288,20 +288,18 @@
         }
         .dropdown-menu {
             display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            min-width: 120px;
+            position: fixed;
+            min-width: 130px;
             background: #171b26;
             border: 1px solid #2e3444;
             border-radius: 8px;
             padding: 5px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.1);
-            z-index: 9999;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255, 255, 255, 0.15);
+            z-index: 2147483647;
             backdrop-filter: blur(12px);
             animation: dropDownPop 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-        .custom-dropdown.active .dropdown-menu {
+        .dropdown-menu.open {
             display: block;
         }
         @keyframes dropDownPop {
@@ -389,8 +387,8 @@
         .tool-icon.active { background: var(--accent); color: #fff; }
         .tool-divider { width: 30px; height: 1px; background: var(--border); margin: 3px 0; }
 
-        .tool-menu { position: absolute; left: 44px; top: 0; background: #1c2030; border: 1px solid #363a45; border-radius: 8px; min-width: 215px; display: none; flex-direction: column; overflow: hidden; box-shadow: 5px 10px 30px rgba(0,0,0,0.55); z-index: 99999; }
-        .tool-group:hover .tool-menu, .tool-group.open-menu .tool-menu { display: flex; }
+        .tool-menu { position: fixed; background: #1c2030; border: 1px solid #363a45; border-radius: 8px; min-width: 215px; display: none; flex-direction: column; overflow: hidden; box-shadow: 5px 10px 30px rgba(0,0,0,0.65); z-index: 2147483647; }
+        .tool-menu.open { display: flex; }
         .tool-item { padding: 9px 12px; font-size: 12px; color: #d1d4dc; cursor: pointer; transition: 0.12s; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
         .tool-item:hover { background: var(--accent); color: white; }
         .tool-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -478,7 +476,6 @@
         .context-menu-item { padding: 9px 12px; font-size: 12px; color: #d1d4dc; cursor: pointer; transition: background 0.15s; }
         .context-menu-item:hover { background: var(--accent); color: white; }
 
-        /* MOBILE RESPONSIVE ADJUSTMENTS */
         @media (max-width: 900px) {
             .topbar { height: 48px; padding: 0 8px; gap: 6px; }
             .static-pair-badge { padding: 5px 10px; font-size: 11px; }
@@ -490,7 +487,6 @@
             .left-sidebar { width: 42px; padding-top: 6px; gap: 4px; }
             .tool-icon { width: 32px; height: 32px; }
             .tool-icon svg { width: 16px; height: 16px; }
-            .tool-menu { left: 38px; min-width: 185px; }
 
             #chartRoot { flex: 1.15; min-height: 210px; }
             .symbol-title { font-size: 13px; }
@@ -514,7 +510,6 @@
             .stat-value { font-size: 13px; }
         }
 
-        /* MOBILE LANDSCAPE COMPACT SIDE-DOCK MODE */
         @media (max-width: 900px) and (orientation: landscape) {
             .topbar { height: 42px; }
             .main-container { flex-direction: row; }
@@ -570,7 +565,7 @@
     </div>
 </div>
 
-<div class="topbar">
+<div class="topbar" id="topBar">
     <div class="static-pair-badge">
         <span id="staticPairText">XAUUSD (Gold)</span>
     </div>
@@ -587,11 +582,11 @@
     <!-- Timeframe Dropdown -->
     <div class="group control-pulse-target">
         <div class="custom-dropdown" id="dropdown-tf">
-            <button class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-tf')">
+            <button type="button" class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-tf', event)">
                 <span id="selected-tf-label">4h</span>
                 <span class="dropdown-chevron"></span>
             </button>
-            <div class="dropdown-menu">
+            <div class="dropdown-menu" id="menu-tf">
                 <div class="dropdown-item" data-val="m1" onclick="selectTimeframe('m1', '1m')">1m</div>
                 <div class="dropdown-item" data-val="m5" onclick="selectTimeframe('m5', '5m')">5m</div>
                 <div class="dropdown-item" data-val="m15" onclick="selectTimeframe('m15', '15m')">15m</div>
@@ -606,11 +601,11 @@
     <!-- Speed Dropdown -->
     <div class="group control-pulse-target">
         <div class="custom-dropdown" id="dropdown-speed">
-            <button class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-speed')">
+            <button type="button" class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-speed', event)">
                 <span id="selected-speed-label">2x</span>
                 <span class="dropdown-chevron"></span>
             </button>
-            <div class="dropdown-menu">
+            <div class="dropdown-menu" id="menu-speed">
                 <div class="dropdown-item" data-val="1000" onclick="selectSpeed(1000, '1x')">1x</div>
                 <div class="dropdown-item selected" data-val="500" onclick="selectSpeed(500, '2x')">2x</div>
                 <div class="dropdown-item" data-val="100" onclick="selectSpeed(100, '10x')">10x</div>
@@ -622,11 +617,11 @@
     <!-- Indicators Menu -->
     <div class="group control-pulse-target">
         <div class="custom-dropdown" id="dropdown-ind">
-            <button class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-ind')">
+            <button type="button" class="dropdown-trigger" onclick="toggleCustomDropdown('dropdown-ind', event)">
                 <span>+ Indicators</span>
                 <span class="dropdown-chevron"></span>
             </button>
-            <div class="dropdown-menu" style="min-width: 215px;">
+            <div class="dropdown-menu" id="menu-ind" style="min-width: 215px;">
                 <div class="dropdown-item" onclick="pickIndicator('SMA')">SMA (Simple Moving Avg)</div>
                 <div class="dropdown-item" onclick="pickIndicator('EMA')">EMA (Exponential Avg)</div>
                 <div class="dropdown-item" onclick="pickIndicator('RSI')">RSI (Relative Strength)</div>
@@ -662,10 +657,10 @@
         </div>
         
         <div class="tool-group">
-            <div class="tool-icon" id="primary-lines-icon" onclick="toggleToolFlyout(this)" title="Lines">
+            <div class="tool-icon" id="primary-lines-icon" onclick="toggleToolFlyout(this, 'flyout-lines', event)" title="Lines">
                 <svg viewBox="0 0 24 24"><path d="M4 20L20 4"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-lines">
                 <div class="tool-item" onclick="setTool('trend')"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/></svg> Trend Line</div>
                 <div class="tool-item" onclick="setTool('hline')"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg> Horizontal Line</div>
                 <div class="tool-item" onclick="setTool('vline')"><svg viewBox="0 0 24 24"><path d="M12 3v18"/></svg> Vertical Line</div>
@@ -675,10 +670,10 @@
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-fib-icon" onclick="toggleToolFlyout(this)" title="Fibonacci Suite">
+            <div class="tool-icon" id="primary-fib-icon" onclick="toggleToolFlyout(this, 'flyout-fib', event)" title="Fibonacci Suite">
                 <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-fib">
                 <div class="tool-item" onclick="setTool('fib')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Fib Retracement</div>
                 <div class="tool-item" onclick="setTool('fib_ext')"><svg viewBox="0 0 24 24"><path d="M3 18l6-10 6 6 6-10"/></svg> Fib Extension</div>
                 <div class="tool-item" onclick="setTool('fib_timezone')"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M14 4v16M22 4v16"/></svg> Fib Time Zones</div>
@@ -688,10 +683,10 @@
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-shapes-icon" onclick="toggleToolFlyout(this)" title="Shapes">
+            <div class="tool-icon" id="primary-shapes-icon" onclick="toggleToolFlyout(this, 'flyout-shapes', event)" title="Shapes">
                 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-shapes">
                 <div class="tool-item" onclick="setTool('rect')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg> Rectangle Box</div>
                 <div class="tool-item" onclick="setTool('circle')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg> Circle / Ellipse</div>
                 <div class="tool-item" onclick="setTool('triangle')"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16z"/></svg> Triangle</div>
@@ -699,39 +694,39 @@
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-text-icon" onclick="toggleToolFlyout(this)" title="Text & Callouts">
+            <div class="tool-icon" id="primary-text-icon" onclick="toggleToolFlyout(this, 'flyout-text', event)" title="Text & Callouts">
                 <svg viewBox="0 0 24 24"><path d="M5 4h14M12 4v16"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-text">
                 <div class="tool-item" onclick="setTool('text')"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 4v16"/></svg> Text Annotation</div>
                 <div class="tool-item" onclick="setTool('label')"><svg viewBox="0 0 24 24"><path d="M20 12l-6-6H4v12h10l6-6z"/></svg> Pricing Label</div>
             </div>
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-brush-icon" onclick="toggleToolFlyout(this)" title="Brush">
+            <div class="tool-icon" id="primary-brush-icon" onclick="toggleToolFlyout(this, 'flyout-brush', event)" title="Brush">
                 <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-1.5M2 22s5-1 7-3l11-11-4-4L5 15c-2 2-3 7-3 7z"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-brush">
                 <div class="tool-item" onclick="setTool('brush')"><svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 9-4L21 8l-5-5L7 12c-3 2-4 6-4 9z"/></svg> Freehand Brush</div>
             </div>
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-positions-icon" onclick="toggleToolFlyout(this)" title="Position Tools">
+            <div class="tool-icon" id="primary-positions-icon" onclick="toggleToolFlyout(this, 'flyout-positions', event)" title="Position Tools">
                 <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M17 7h4v4"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-positions">
                 <div class="tool-item" onclick="setTool('long')"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg> Long Position Tool</div>
                 <div class="tool-item" onclick="setTool('short')"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg> Short Position Tool</div>
             </div>
         </div>
 
         <div class="tool-group">
-            <div class="tool-icon" id="primary-utils-icon" onclick="toggleToolFlyout(this)" title="Utilities">
+            <div class="tool-icon" id="primary-utils-icon" onclick="toggleToolFlyout(this, 'flyout-utils', event)" title="Utilities">
                 <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-4h2v4zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg>
             </div>
-            <div class="tool-menu">
+            <div class="tool-menu" id="flyout-utils">
                 <div class="tool-item" onclick="setTool('measure')"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M10 9v6M14 9v6M18 8v8"/></svg> Measure Ruler</div>
                 <div class="tool-item" onclick="clearDrawings()"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M10 11v6M14 11v6M5 6l1 14h12l1-14"/></svg> Clear All Drawings</div>
             </div>
@@ -959,7 +954,110 @@
 </div>
 
 <script>
-// --- MOBILE LANDSCAPE & TOOL FLYOUT HELPERS ---
+// --- PORTAL DROPDOWN & TOOL FLYOUT CONTROLLER ---
+let openDropdownId = null;
+let openFlyoutId = null;
+
+function mountPortalMenus() {
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        if (menu.parentElement !== document.body) {
+            document.body.appendChild(menu);
+        }
+    });
+    document.querySelectorAll('.tool-menu').forEach(menu => {
+        if (menu.parentElement !== document.body) {
+            document.body.appendChild(menu);
+        }
+    });
+}
+
+function closeAllPortals() {
+    openDropdownId = null;
+    openFlyoutId = null;
+    document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.tool-menu').forEach(m => m.classList.remove('open'));
+}
+
+function positionOpenDropdown() {
+    if (!openDropdownId) return;
+    const dropEl = document.getElementById(openDropdownId);
+    const menuId = openDropdownId.replace('dropdown-', 'menu-');
+    const menuEl = document.getElementById(menuId);
+    if (!dropEl || !menuEl) return;
+
+    const trigger = dropEl.querySelector('.dropdown-trigger');
+    if (!trigger) return;
+
+    const rect = trigger.getBoundingClientRect();
+    const minW = parseInt(window.getComputedStyle(menuEl).minWidth, 10) || 130;
+    const width = Math.max(rect.width, minW);
+    const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+    const top = Math.min(rect.bottom + 6, window.innerHeight - 220);
+
+    menuEl.style.left = `${left}px`;
+    menuEl.style.top = `${top}px`;
+    menuEl.style.minWidth = `${width}px`;
+}
+
+function toggleCustomDropdown(id, evt) {
+    if (evt) evt.stopPropagation();
+    mountPortalMenus();
+
+    const wasOpen = openDropdownId === id;
+    closeAllPortals();
+
+    if (!wasOpen) {
+        openDropdownId = id;
+        const dropEl = document.getElementById(id);
+        const menuEl = document.getElementById(id.replace('dropdown-', 'menu-'));
+        if (dropEl) dropEl.classList.add('active');
+        if (menuEl) {
+            menuEl.classList.add('open');
+            positionOpenDropdown();
+        }
+    }
+}
+
+function toggleToolFlyout(iconEl, flyoutId, evt) {
+    if (evt) evt.stopPropagation();
+    mountPortalMenus();
+
+    const wasOpen = openFlyoutId === flyoutId;
+    closeAllPortals();
+
+    if (!wasOpen) {
+        openFlyoutId = flyoutId;
+        const flyoutEl = document.getElementById(flyoutId);
+        if (flyoutEl && iconEl) {
+            const rect = iconEl.getBoundingClientRect();
+            const left = Math.min(rect.right + 6, window.innerWidth - 225);
+            const top = Math.min(Math.max(8, rect.top), window.innerHeight - 230);
+            flyoutEl.style.left = `${left}px`;
+            flyoutEl.style.top = `${top}px`;
+            flyoutEl.classList.add('open');
+        }
+    }
+}
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-dropdown') && !e.target.closest('.dropdown-menu') &&
+        !e.target.closest('.tool-group') && !e.target.closest('.tool-menu')) {
+        closeAllPortals();
+    }
+});
+
+document.getElementById('topBar')?.addEventListener('scroll', positionOpenDropdown, { passive: true });
+window.addEventListener('resize', () => {
+    positionOpenDropdown();
+    checkMobileLandscapePrompt();
+});
+window.addEventListener('orientationchange', () => setTimeout(() => {
+    positionOpenDropdown();
+    checkMobileLandscapePrompt();
+}, 150));
+
+// --- MOBILE LANDSCAPE HELPERS ---
 let landscapePromptDismissed = false;
 
 function checkMobileLandscapePrompt() {
@@ -983,9 +1081,7 @@ async function tryEnterLandscapeMode() {
         if (screen.orientation && screen.orientation.lock) {
             await screen.orientation.lock("landscape");
         }
-    } catch (e) {
-        // Mobile Safari requires physical rotation; dismiss overlay gracefully
-    }
+    } catch (e) {}
     dismissLandscapePrompt();
 }
 
@@ -995,23 +1091,6 @@ function dismissLandscapePrompt() {
     if (modal) modal.style.display = "none";
     syncChartDimensions();
 }
-
-function toggleToolFlyout(iconEl) {
-    const group = iconEl.closest(".tool-group");
-    if (!group) return;
-    const wasOpen = group.classList.contains("open-menu");
-    document.querySelectorAll(".tool-group").forEach(g => g.classList.remove("open-menu"));
-    if (!wasOpen) group.classList.add("open-menu");
-}
-
-document.addEventListener("click", (e) => {
-    if (!e.target.closest(".tool-group")) {
-        document.querySelectorAll(".tool-group").forEach(g => g.classList.remove("open-menu"));
-    }
-});
-
-window.addEventListener("resize", checkMobileLandscapePrompt);
-window.addEventListener("orientationchange", () => setTimeout(checkMobileLandscapePrompt, 150));
 
 // --- URL QUERY PARAMETER INTEGRATION ---
 const urlParams = new URLSearchParams(window.location.search);
@@ -1047,7 +1126,6 @@ let speed = parseInt(urlParams.get("speed") || localStorage.getItem("speed")) ||
 let isPlaying = false;
 let isAutoFollow = true;
 let isFetching = false;
-let isPreloadingHistory = false;
 let lastReplayTime = null;
 let data = [];
 let historyData = [];
@@ -1128,7 +1206,6 @@ const volumeSeries = chart.addHistogramSeries({
 });
 volumeSeries.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
 
-// --- MANUAL TRADE REMINDER LOGIC ---
 function trackManualTradeEngagement() {
     barsSteppedWithoutTrade++;
     if (barsSteppedWithoutTrade === 12 && trades.length === 0 && !activeTrade && !tradeReminderDismissed) {
@@ -1154,7 +1231,6 @@ function proceedSaveEmptySession() {
     openSessionModal(true);
 }
 
-// --- SMART UNIVERSAL INSTRUMENT RESOLUTION ---
 function getSpec() {
     if (INSTRUMENT_SPECS[symbol]) return INSTRUMENT_SPECS[symbol];
     
@@ -1172,7 +1248,6 @@ function getSpec() {
     };
 }
 
-// --- REALISTIC VOLUME PARSER ---
 function extractVolume(candle) {
     if (candle.volume !== undefined && candle.volume > 0) return Number(candle.volume);
     if (candle.tick_volume !== undefined && candle.tick_volume > 0) return Number(candle.tick_volume);
@@ -1203,7 +1278,7 @@ function updateSymbolPrecision() {
     if (staticBadge) staticBadge.innerText = spec.name || symbol;
 
     document.getElementById("selected-tf-label").innerText = tf.toUpperCase();
-    document.querySelectorAll('#dropdown-tf .dropdown-item').forEach(item => {
+    document.querySelectorAll('#menu-tf .dropdown-item').forEach(item => {
         item.classList.toggle('selected', item.getAttribute('data-val') === tf);
     });
 }
@@ -1723,29 +1798,16 @@ function openSessionModal(bypassZeroTradeCheck = false) {
 function closeSessionModal() { document.getElementById("sessionModal").style.display = "none"; }
 function closeSuccessModal() { document.getElementById("successModal").style.display = "none"; }
 
-function toggleCustomDropdown(id) {
-    const target = document.getElementById(id);
-    const wasOpen = target.classList.contains('active');
-    document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('active'));
-    if (!wasOpen) target.classList.add('active');
-}
-
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.custom-dropdown')) {
-        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('active'));
-    }
-});
-
 function selectTimeframe(val, label) {
+    closeAllPortals();
     if (activeTrade) {
         alert("Timeframe switching is disabled while an active position is open.");
         return;
     }
     document.getElementById('selected-tf-label').innerText = label;
-    document.querySelectorAll('#dropdown-tf .dropdown-item').forEach(item => {
+    document.querySelectorAll('#menu-tf .dropdown-item').forEach(item => {
         item.classList.toggle('selected', item.getAttribute('data-val') === val);
     });
-    document.getElementById('dropdown-tf').classList.remove('active');
     
     window.pause();
     tf = val;
@@ -1766,22 +1828,23 @@ function selectTimeframe(val, label) {
 }
 
 function selectSpeed(val, label) {
+    closeAllPortals();
     document.getElementById('selected-speed-label').innerText = label;
-    document.querySelectorAll('#dropdown-speed .dropdown-item').forEach(item => {
+    document.querySelectorAll('#menu-speed .dropdown-item').forEach(item => {
         item.classList.toggle('selected', parseInt(item.getAttribute('data-val')) === val);
     });
-    document.getElementById('dropdown-speed').classList.remove('active');
     
     speed = val;
     if (isPlaying) { window.stopTimer(); window.startTimer(); }
 }
 
 function pickIndicator(indType) {
-    document.getElementById('dropdown-ind').classList.remove('active');
+    closeAllPortals();
     window.openIndicatorConfigModal(indType);
 }
 
 window.toggleCustomDropdown = toggleCustomDropdown;
+window.toggleToolFlyout = toggleToolFlyout;
 window.selectTimeframe = selectTimeframe;
 window.selectSpeed = selectSpeed;
 window.pickIndicator = pickIndicator;
@@ -1799,7 +1862,6 @@ window.dismissLiquidationModal = dismissLiquidationModal;
 window.togglePlayPause = togglePlayPause;
 window.tryEnterLandscapeMode = tryEnterLandscapeMode;
 window.dismissLandscapePrompt = dismissLandscapePrompt;
-window.toggleToolFlyout = toggleToolFlyout;
 window.dismissTradeReminder = dismissTradeReminder;
 window.placeTradeFromZeroGuard = placeTradeFromZeroGuard;
 window.proceedSaveEmptySession = proceedSaveEmptySession;
@@ -1818,7 +1880,10 @@ chart.subscribeCrosshairMove(param => {
     }
 });
 
-document.addEventListener("DOMContentLoaded", checkMobileLandscapePrompt);
+document.addEventListener("DOMContentLoaded", () => {
+    mountPortalMenus();
+    checkMobileLandscapePrompt();
+});
 </script>
 
 <script type="module">
@@ -2093,7 +2158,6 @@ window.fetchNextChunk = function() {
     });
 };
 
-// --- ROBUST DUAL-DATE PRELOADER ENGINE ---
 window.load = function(customInitial = null) {
     if (isFetching) return;
     isFetching = true;
@@ -2831,8 +2895,8 @@ function label(txt, x, y, s) {
 window.setTool = function(t) {
     tool = t;
     selected = null;
+    closeAllPortals();
     document.querySelectorAll('.tool-icon').forEach(e => e.classList.remove('active'));
-    document.querySelectorAll('.tool-group').forEach(g => g.classList.remove('open-menu'));
 
     let targetIcon = document.getElementById('tool-' + t);
     if (!targetIcon) {
@@ -2858,6 +2922,7 @@ window.setTool = function(t) {
 };
 
 window.clearDrawings = function() {
+    closeAllPortals();
     if (drawings.length > 0) pushHistory();
     drawings = [];
     selected = null;

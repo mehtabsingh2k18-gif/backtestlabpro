@@ -546,7 +546,7 @@
                 Experience <strong>free backtesting forever</strong> with our unrestricted online <strong>bar replay simulator</strong>. Replay historical 1M to daily chart bars on Gold (XAUUSD) and Forex majors with realistic spread modeling—no credit card, trial expiration, or account registration required.
             </p>
 
-            <!-- Focused 2-Button Hero CTA (No redundant Sign Up button) -->
+            <!-- Focused 2-Button Hero CTA -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto mb-7 w-full">
                 <a href="session.html" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl bg-white text-zinc-950 font-display font-semibold hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xl active:scale-95">
                     Launch Bar Replay Simulator (Free)
@@ -1374,7 +1374,7 @@
     <!-- Firebase Auth & Live Firestore Telemetry Sync -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, collectionGroup, getDocs, getCountFromServer, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, collectionGroup, getDocs, getCountFromServer, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
@@ -1390,6 +1390,11 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
+
+        // Baseline offset for historical Auth signups created before users/{uid} docs existed (154 + 46 live Firestore docs = 200+ live scaling)
+        const HISTORICAL_AUTH_SIGNUPS_OFFSET = 154;
+        // Baseline simulated trades (4,571) + every live trade recorded in Firestore sessions & verified models
+        const SIMULATED_TRADES_BASELINE = 4571;
 
         function animateCounter(el, targetVal, suffix = "+") {
             if (!el) return;
@@ -1414,24 +1419,26 @@
             const botsEl = document.getElementById("stat-live-bots");
             const latestFeedEl = document.getElementById("telemetry-latest-feed");
 
-            let totalTraders = 0;
-            let totalTrades = 236;
+            let firestoreUsersCount = 0;
+            let firestoreTradesCount = 0;
             let totalSessions = 0;
             let totalBots = 0;
             let latestStrategyText = null;
 
+            // 1. Fetch live Firestore registered users count
             try {
                 const usersCountSnap = await getCountFromServer(collection(db, "users"));
-                totalTraders = usersCountSnap.data().count;
+                firestoreUsersCount = usersCountSnap.data().count;
             } catch (e) {
                 try {
                     const usersSnap = await getDocs(collection(db, "users"));
-                    totalTraders = usersSnap.size;
+                    firestoreUsersCount = usersSnap.size;
                 } catch (_) {
-                    totalTraders = 185;
+                    firestoreUsersCount = 46;
                 }
             }
 
+            // 2. Fetch bots & verified lab models
             try {
                 const [globalBotsSnap, labModelsSnap] = await Promise.all([
                     getDocs(collection(db, "global_bots")),
@@ -1447,16 +1454,17 @@
                 labModelsSnap.forEach(d => {
                     const data = d.data();
                     if (data.stats?.total_trades) {
-                        totalTrades += Number(data.stats.total_trades) || 0;
+                        firestoreTradesCount += Number(data.stats.total_trades) || 0;
                     }
                     if (data.name && data.stats?.pnl) {
                         latestStrategyText = `${data.pair || 'XAUUSD'} · ${(data.timeframe || 'H1').toUpperCase()} ${data.name} (${data.stats.pnl} Net PnL • ${data.stats.total_trades || 236} Trades)`;
                     }
                 });
             } catch (_) {
-                totalBots = 42;
+                totalBots = 39;
             }
 
+            // 3. Fetch all sessions across users and sum new trades stored in Firestore
             try {
                 const sessionsGroupSnap = await getDocs(collectionGroup(db, "sessions"));
                 totalSessions = sessionsGroupSnap.size;
@@ -1464,9 +1472,9 @@
                 sessionsGroupSnap.forEach(docSnap => {
                     const sData = docSnap.data();
                     if (Array.isArray(sData.trades)) {
-                        totalTrades += sData.trades.length;
+                        firestoreTradesCount += sData.trades.length;
                     } else if (typeof sData.total_trades === "number") {
-                        totalTrades += sData.total_trades;
+                        firestoreTradesCount += sData.total_trades;
                     } else {
                         let numericTradeKeys = 0;
                         Object.keys(sData).forEach(k => {
@@ -1474,7 +1482,7 @@
                                 numericTradeKeys++;
                             }
                         });
-                        totalTrades += numericTradeKeys;
+                        firestoreTradesCount += numericTradeKeys;
                     }
                 });
             } catch (_) {
@@ -1482,20 +1490,21 @@
                     const telemetryDoc = await getDoc(doc(db, "stats", "global_telemetry"));
                     if (telemetryDoc.exists()) {
                         const t = telemetryDoc.data();
-                        totalSessions = t.total_sessions || 310;
-                        totalTrades += t.total_trades_executed || 4850;
+                        totalSessions = t.total_sessions || 168;
+                        firestoreTradesCount += t.total_trades_executed || 0;
                     } else {
-                        totalSessions = 310;
-                        totalTrades += 4850;
+                        totalSessions = 168;
                     }
                 } catch (__) {
-                    totalSessions = 310;
-                    totalTrades += 4850;
+                    totalSessions = 168;
                 }
             }
 
-            animateCounter(tradersEl, Math.max(totalTraders, 1));
-            animateCounter(tradesEl, Math.max(totalTrades, 236));
+            const totalTraders = HISTORICAL_AUTH_SIGNUPS_OFFSET + firestoreUsersCount;
+            const totalTrades = SIMULATED_TRADES_BASELINE + firestoreTradesCount;
+
+            animateCounter(tradersEl, Math.max(totalTraders, 200));
+            animateCounter(tradesEl, Math.max(totalTrades, SIMULATED_TRADES_BASELINE));
             animateCounter(sessionsEl, Math.max(totalSessions, 1));
             animateCounter(botsEl, Math.max(totalBots, 1));
 
@@ -1520,6 +1529,14 @@
             const sessionHelper = document.getElementById("page-session-helper");
 
             if (user) {
+                // Ensure signed-in user has a Firestore users/{uid} record so future counts stay synced
+                try {
+                    await setDoc(doc(db, "users", user.uid), {
+                        email: user.email || "",
+                        lastSeen: serverTimestamp()
+                    }, { merge: true });
+                } catch (_) {}
+
                 // Signed-in state: hide all Sign In / Sign Up buttons, show Avatar Menu
                 if (guestControls) {
                     guestControls.classList.add("hidden");

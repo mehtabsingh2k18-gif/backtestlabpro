@@ -253,30 +253,40 @@
             color: #ffffff;
         }
 
-        .btn-workspace {
+        .btn-signup-pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: #161821;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #d1d4dc;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
             padding: 7px 14px;
             border-radius: 9999px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-signup-pill:hover {
+            background: rgba(16, 185, 129, 0.24);
+            color: #ffffff;
         }
         .btn-avatar-badge {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
             background: #12151e;
-            border: 1px solid rgba(168, 85, 247, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.45);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: #ffffff;
             cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-avatar-badge:hover {
+            border-color: rgba(168, 85, 247, 0.85);
+            background: #191d2b;
         }
         .user-dropdown-menu {
             display: none;
@@ -287,7 +297,7 @@
             border: 1px solid #282d3b;
             border-radius: 12px;
             padding: 8px;
-            min-width: 190px;
+            min-width: 210px;
             box-shadow: 0 16px 40px rgba(0,0,0,0.6);
             z-index: 100;
         }
@@ -335,9 +345,9 @@
     <div class="glow-orb w-72 h-72 sm:w-[500px] sm:h-[500px] bg-brand-purple top-[25%] right-[-60px]" aria-hidden="true"></div>
     <div class="glow-orb w-64 h-64 sm:w-[450px] sm:h-[450px] bg-brand-success bottom-[15%] left-[-60px]" aria-hidden="true"></div>
 
-    <!-- Header Navigation (100% Mobile-Safe) -->
+    <!-- Header Navigation (Clean, Context-Aware Auth & Single Source of Truth) -->
     <header class="sticky top-0 z-50 w-full border-b border-white/5 bg-[#050507]/95 backdrop-blur-xl" role="banner">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
             
             <!-- Brand Logo -->
             <a href="index.html" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0 min-w-0" aria-label="BacktestLab Pro Homepage">
@@ -349,8 +359,8 @@
                 <span class="text-sm xs:text-base sm:text-xl font-bold font-sans tracking-tight text-white truncate">BacktestLab <span class="text-indigo-400">Pro</span></span>
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium" aria-label="Main Navigation">
+            <!-- Desktop Navigation (Clean & Uncluttered) -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-medium" aria-label="Main Navigation">
                 <div class="nav-dropdown">
                     <button type="button" aria-haspopup="true" aria-expanded="false" class="text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 py-2">
                         <span>Platform Modules</span>
@@ -363,6 +373,13 @@
                                 <div>
                                     <div class="font-semibold text-xs text-white">Session Builder (Replay)</div>
                                     <div class="text-[11px] text-zinc-400">Interactive candle stepping and order simulation</div>
+                                </div>
+                            </a>
+                            <a href="my-sessions.html" class="nav-dropdown-item">
+                                <i class="fa-solid fa-folder-open text-amber-400 text-xs mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <div class="font-semibold text-xs text-white">My Sessions</div>
+                                    <div class="text-[11px] text-zinc-400">Review saved backtests, PnL, and trade journals</div>
                                 </div>
                             </a>
                             <a href="bot_automation.html" class="nav-dropdown-item">
@@ -420,38 +437,36 @@
                     <span>Algo Store</span>
                 </a>
                 <a href="articles.html" class="text-zinc-400 hover:text-white transition-colors">Documentation</a>
-                <a href="about.html" class="text-zinc-400 hover:text-white transition-colors">About</a>
             </nav>
 
-            <!-- Right Controls (Cleanly Separated for Mobile vs Desktop) -->
-            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-                <!-- Primary Simulator CTA (Compact on mobile, full label on sm+) -->
-                <a href="session.html" class="text-[11px] xs:text-xs sm:text-sm font-semibold bg-white text-zinc-950 px-3 xs:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-zinc-200 transition-all flex items-center gap-1 shadow-md whitespace-nowrap">
+            <!-- Right Controls: Single Primary CTA + Smart Guest/User Auth -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <a href="session.html" class="text-[11px] xs:text-xs sm:text-sm font-semibold bg-white text-zinc-950 px-3.5 sm:px-4 py-2 rounded-full hover:bg-zinc-200 transition-all flex items-center gap-1 shadow-md whitespace-nowrap">
                     <span class="sm:hidden">Simulator →</span>
                     <span class="hidden sm:inline">Launch Simulator →</span>
                 </a>
 
-                <!-- Desktop-only Guest Controls -->
+                <!-- Guest Controls (Shown ONLY when logged out) -->
                 <div id="navGuestControls" class="hidden sm:flex items-center gap-2">
                     <a href="login.html" class="text-xs sm:text-sm font-medium text-zinc-300 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-colors whitespace-nowrap">
                         Sign In
                     </a>
+                    <a href="signup.html" class="btn-signup-pill">
+                        <i class="fa-solid fa-user-plus text-[11px]" aria-hidden="true"></i>
+                        <span>Sign Up</span>
+                    </a>
                 </div>
 
-                <!-- Desktop-only Logged-In Controls -->
-                <div id="navUserControls" class="hidden items-center gap-2">
-                    <a href="my-sessions.html" class="hidden md:inline-flex btn-workspace">
-                        <i class="fa-solid fa-folder text-indigo-400" aria-hidden="true"></i>
-                        <span>Workspace</span>
-                    </a>
-                    <div class="relative hidden sm:block">
+                <!-- Logged-In User Avatar Dropdown (Shown ONLY when signed in) -->
+                <div id="navUserControls" class="hidden items-center">
+                    <div class="relative">
                         <button onclick="toggleUserDropdown()" id="userAvatarBtn" aria-label="Open user profile menu" aria-haspopup="true" class="btn-avatar-badge">
                             <i class="fa-solid fa-user text-xs" aria-hidden="true"></i>
                         </button>
                         <div id="userDropdown" class="user-dropdown-menu">
                             <div class="px-3 py-2 border-b border-white/5 text-[11px] font-mono text-zinc-400 truncate" id="userEmailDisplay">trader@domain.com</div>
                             <a href="my-sessions.html" class="flex items-center gap-2 px-3 py-2 text-xs text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg mt-1 transition-colors">
-                                <i class="fa-solid fa-folder text-indigo-400 text-[11px]" aria-hidden="true"></i> My Sessions
+                                <i class="fa-solid fa-folder text-amber-400 text-[11px]" aria-hidden="true"></i> My Sessions
                             </a>
                             <button onclick="handleUserSignOut()" class="w-full text-left flex items-center gap-2 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-0.5">
                                 <i class="fa-solid fa-arrow-right-from-bracket text-[11px]" aria-hidden="true"></i> Sign Out
@@ -467,10 +482,13 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer Menu (Includes Full Account & Navigation Controls) -->
+        <!-- Mobile Drawer Menu -->
         <div id="mobileDrawerMenu" class="hidden lg:hidden border-t border-white/10 bg-[#08080c]/98 backdrop-blur-2xl px-4 py-4 space-y-2 shadow-2xl max-h-[85vh] overflow-y-auto">
             <a href="session.html" class="block text-xs font-semibold text-white py-2.5 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 transition-colors">
                 <i class="fa-solid fa-play text-xs mr-2" aria-hidden="true"></i> Open Bar Replay Terminal (Free)
+            </a>
+            <a href="my-sessions.html" class="block text-xs font-semibold text-amber-300 py-2.5 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                <i class="fa-solid fa-folder-open text-amber-400 mr-2" aria-hidden="true"></i> My Sessions
             </a>
             <a href="bot_automation.html" class="block text-xs font-medium text-zinc-200 hover:text-white py-2.5 px-3 rounded-lg hover:bg-white/5">
                 <i class="fa-solid fa-robot text-purple-400 mr-2" aria-hidden="true"></i> AI Strategy &amp; MQL5 Builder
@@ -491,36 +509,29 @@
                 <i class="fa-solid fa-circle-info text-zinc-400 mr-2" aria-hidden="true"></i> About BacktestLab Pro
             </a>
 
-            <!-- Mobile Auth Section -->
+            <!-- Mobile Auth Section: Clean Guest vs Signed-In Toggle -->
             <div id="mobileAuthSection" class="pt-3 mt-2 border-t border-white/10 space-y-2">
-                <div id="mobileGuestControls" class="grid grid-cols-2 gap-2">
+                <div id="mobileUserEmailDisplay" class="hidden px-3 py-1.5 rounded-lg bg-white/[0.03] text-[11px] font-mono text-zinc-400 truncate">
+                    Signed in
+                </div>
+                <div id="mobileGuestBtns" class="grid grid-cols-2 gap-2">
                     <a href="login.html" class="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-center text-xs font-semibold text-white hover:bg-white/10">
                         Sign In
                     </a>
                     <a href="signup.html" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25">
-                        Free Account
+                        Sign Up
                     </a>
                 </div>
-                <div id="mobileUserControls" class="hidden space-y-2">
-                    <div class="px-3 py-1.5 rounded-lg bg-white/[0.03] text-[11px] font-mono text-zinc-400 truncate" id="mobileUserEmailDisplay">
-                        Signed in
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="my-sessions.html" class="py-2.5 px-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-center text-xs font-semibold text-indigo-300">
-                            <i class="fa-solid fa-folder mr-1"></i> Workspace
-                        </a>
-                        <button onclick="handleUserSignOut()" class="py-2.5 px-3 rounded-xl bg-red-500/10 border border-red-500/20 text-center text-xs font-semibold text-red-400">
-                            Sign Out
-                        </button>
-                    </div>
-                </div>
+                <button id="mobileSignOutBtn" onclick="handleUserSignOut()" class="hidden w-full py-2.5 px-3 rounded-xl bg-red-500/10 border border-red-500/20 text-center text-xs font-semibold text-red-400">
+                    Sign Out
+                </button>
             </div>
         </div>
     </header>
 
     <main class="relative z-10 px-3 xs:px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-14 xs:space-y-18 sm:space-y-24 flex-grow w-full pt-5 sm:pt-10">
 
-        <!-- 01 — HERO + LIVE FIRESTORE PLATFORM TELEMETRY -->
+        <!-- 01 — HERO + MY SESSIONS QUICK BAR + LIVE FIRESTORE PLATFORM TELEMETRY -->
         <section class="text-center max-w-5xl mx-auto scroll-animate opacity-0 translate-y-6 transition-all duration-700 ease-out pt-2 sm:pt-6" aria-labelledby="hero-title">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-mono text-[10px] xs:text-xs mb-4 max-w-full">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" aria-hidden="true"></span>
@@ -535,14 +546,42 @@
                 Experience <strong>free backtesting forever</strong> with our unrestricted online <strong>bar replay simulator</strong>. Replay historical 1M to daily chart bars on Gold (XAUUSD) and Forex majors with realistic spread modeling—no credit card, trial expiration, or account registration required.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-lg mx-auto mb-7 w-full">
-                <a href="session.html" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-white text-zinc-950 font-display font-semibold hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xl active:scale-95">
+            <!-- Focused 2-Button Hero CTA (No redundant Sign Up button) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto mb-7 w-full">
+                <a href="session.html" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl bg-white text-zinc-950 font-display font-semibold hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xl active:scale-95">
                     Launch Bar Replay Simulator (Free)
                 </a>
 
-                <a href="bot_automation.html" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-zinc-900 border border-white/10 text-white font-display font-semibold hover:bg-zinc-800 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-95">
-                    Explore AI MQL5 Builder
+                <a href="my-sessions.html" id="heroMySessionsBtn" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 hover:bg-amber-500/25 font-display font-semibold transition-all flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-95">
+                    <i class="fa-solid fa-folder-open text-amber-400 text-xs" aria-hidden="true"></i>
+                    <span>My Sessions</span>
                 </a>
+            </div>
+
+            <!-- Dedicated On-Page My Sessions Bar -->
+            <div class="mb-7 rounded-2xl bg-[#0c0e16]/95 border border-amber-400/20 p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-folder-open text-sm" aria-hidden="true"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                            <span>My Sessions</span>
+                            <span id="page-session-status-pill" class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[9px] sm:text-[10px] text-zinc-300">READY</span>
+                        </div>
+                        <p id="page-session-helper" class="text-[11px] text-zinc-400 truncate">
+                            Open your saved replay sessions, trade history, and performance stats anytime.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a href="my-sessions.html" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-mono font-bold text-xs text-center transition-all">
+                        Open My Sessions →
+                    </a>
+                    <a href="bot_automation.html" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-mono text-xs text-center transition-all whitespace-nowrap">
+                        AI Builder
+                    </a>
+                </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 text-[11px] sm:text-xs text-zinc-400 font-mono mb-8 sm:mb-10">
@@ -1077,7 +1116,7 @@
                             <span class="text-indigo-400 text-[10px]">Structural Reference</span>
                         </div>
                         <p class="text-zinc-400 text-[11px] leading-relaxed">
-                            Prior-day extremes serve as macro benchmark zones for resting order flow. The engine computes daily closes dynamically, projecting PDH and PDL levels as horizontal lines on 1M, 5M, and 15M charts for <a href="articles/how-to-trade-pdh-pdl-breakouts.html" class="text-indigo-300 underline">break-and-retest strategies</a>.
+                            Prior-day extremes serve as macro benchmark zones for resting order flow. The engine computes daily closes dynamically, projecting PDH and PDL levels as horizontal lines on 1M, 5M, and 15M charts for <a href="articles/how-to-trade-balanced-price-range-bpr.html" class="text-indigo-300 underline">break-and-retest strategies</a>.
                         </p>
                     </div>
 
@@ -1318,7 +1357,8 @@
                     <a href="about.html" class="block hover:text-white">About BacktestLab Pro</a>
                     <a href="privacy.html" class="block hover:text-white">Privacy Policy</a>
                     <a href="terms.html" class="block hover:text-white">Terms of Service</a>
-                    <a href="login.html" class="block hover:text-white">Sign In / Register</a>
+                    <a href="my-sessions.html" class="block hover:text-white">My Sessions</a>
+                    <a href="signup.html" id="footerSignUpLink" class="block hover:text-white">Sign Up / Register</a>
                 </div>
             </div>
 
@@ -1471,30 +1511,54 @@
             const userControls = document.getElementById("navUserControls");
             const emailDisplay = document.getElementById("userEmailDisplay");
 
-            const mobileGuest = document.getElementById("mobileGuestControls");
-            const mobileUser = document.getElementById("mobileUserControls");
             const mobileEmail = document.getElementById("mobileUserEmailDisplay");
+            const mobileGuestBtns = document.getElementById("mobileGuestBtns");
+            const mobileSignOut = document.getElementById("mobileSignOutBtn");
+            const footerSignUpLink = document.getElementById("footerSignUpLink");
+
+            const sessionPill = document.getElementById("page-session-status-pill");
+            const sessionHelper = document.getElementById("page-session-helper");
 
             if (user) {
-                if (guestControls) guestControls.classList.add("hidden");
+                // Signed-in state: hide all Sign In / Sign Up buttons, show Avatar Menu
+                if (guestControls) {
+                    guestControls.classList.add("hidden");
+                    guestControls.classList.remove("sm:flex");
+                }
                 if (userControls) {
                     userControls.classList.remove("hidden");
-                    userControls.classList.add("sm:flex");
+                    userControls.classList.add("flex");
                 }
                 if (emailDisplay) emailDisplay.innerText = user.email;
 
-                if (mobileGuest) mobileGuest.classList.add("hidden");
-                if (mobileUser) mobileUser.classList.remove("hidden");
-                if (mobileEmail) mobileEmail.innerText = user.email;
+                if (mobileEmail) {
+                    mobileEmail.textContent = `Signed in: ${user.email}`;
+                    mobileEmail.classList.remove("hidden");
+                }
+                if (mobileGuestBtns) mobileGuestBtns.classList.add("hidden");
+                if (mobileSignOut) mobileSignOut.classList.remove("hidden");
+                if (footerSignUpLink) footerSignUpLink.classList.add("hidden");
+
+                if (sessionPill) sessionPill.textContent = "CLOUD SYNCED";
+                if (sessionHelper) sessionHelper.textContent = `Viewing saved sessions for ${user.email}.`;
             } else {
-                if (guestControls) guestControls.classList.remove("hidden");
+                // Guest state: show Sign In & Sign Up, hide Avatar Menu
+                if (guestControls) {
+                    guestControls.classList.remove("hidden");
+                    guestControls.classList.add("sm:flex");
+                }
                 if (userControls) {
                     userControls.classList.add("hidden");
-                    userControls.classList.remove("sm:flex");
+                    userControls.classList.remove("flex");
                 }
 
-                if (mobileGuest) mobileGuest.classList.remove("hidden");
-                if (mobileUser) mobileUser.classList.add("hidden");
+                if (mobileEmail) mobileEmail.classList.add("hidden");
+                if (mobileGuestBtns) mobileGuestBtns.classList.remove("hidden");
+                if (mobileSignOut) mobileSignOut.classList.add("hidden");
+                if (footerSignUpLink) footerSignUpLink.classList.remove("hidden");
+
+                if (sessionPill) sessionPill.textContent = "LOCAL / GUEST";
+                if (sessionHelper) sessionHelper.textContent = "Open your local or cloud sessions, or sign up for free cloud backup.";
             }
         });
 
@@ -1623,7 +1687,6 @@
             const aiBubbleWrap = document.getElementById("showcase-ai-bubble-wrap");
             const aiMsgEl = document.getElementById("showcase-ai-msg");
 
-            // Reset Phase 1: Typing Strategy Rule
             if (topCard) topCard.classList.remove("showcase-card-ready");
             if (stepBadge) stepBadge.textContent = "STEP 1/3 · TYPING";
             if (statusText) statusText.textContent = "WAITING FOR RULE";
@@ -1656,7 +1719,6 @@
             if (userBubbleWrap) userBubbleWrap.style.opacity = "0.35";
             if (aiBubbleWrap) aiBubbleWrap.style.opacity = "0.2";
 
-            // Typewriter Effect
             let charIdx = 0;
             activeTypeTimer = setInterval(() => {
                 if (charIdx < s.promptText.length) {
@@ -1666,7 +1728,6 @@
                     clearInterval(activeTypeTimer);
                     activeTypeTimer = null;
 
-                    // Phase 2: Send Prompt & Run Historical Tick Simulation
                     if (typedTextEl) typedTextEl.textContent = "";
                     if (userMsgEl) {
                         userMsgEl.textContent = s.promptText;
@@ -1698,7 +1759,6 @@
                             clearInterval(activeSimTimer);
                             activeSimTimer = null;
 
-                            // Phase 3: Algo Ready for Testing & Export!
                             if (topCard) topCard.classList.add("showcase-card-ready");
                             if (stepBadge) stepBadge.textContent = "STEP 3/3 · READY";
                             if (statusText) statusText.textContent = "ALGO READY";
@@ -1810,7 +1870,6 @@
             }, { threshold: 0.05 });
             document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
 
-            // Start the live autonomous strategy typing & compilation loop immediately
             runAnimatedScenario(0);
         });
 
